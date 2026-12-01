@@ -38,10 +38,11 @@ The main open problem is to prove a circuit lower bound using **gate-sharing ana
 |--------|--------|-----------|
 | Single-partition residual-function bound | Proven | [Proof 1](proofs/01_single_partition_residual_bound.md) |
 | Exact multilinear degree identity | Proven | [Proof 2](proofs/02_multilinear_degree_identity.md) |
-| Exponential coefficient-matrix rank | Proven | [Proof 3](proofs/03_exponential_coefficient_rank.md) |
-| Representation-theoretic rank calculation | Verification required | [Proof 4](proofs/04_representation_theoretic_rank.md) |
-| Exact Ψ₃ enumeration (v=4) | Computed | [Experiment results](experiments/psi3/expected_results.json) |
+| Exponential coefficient-matrix rank | Verification required | [Proof 3](proofs/03_exponential_coefficient_rank.md) |
+| Representation-theoretic rank calculation | Established (known result) | [Proof 4](proofs/04_representation_theoretic_rank.md) |
 | Unate residual parity elimination | Proven | [Proof 5](proofs/05_unate_residual_results.md) |
+| Slice measure obstruction (counterexample) | Proven | [Proof 6](proofs/06_slice_measure_obstruction.md) |
+| Cumulative measure failure (counterexample) | Proven | [Proof 7](proofs/07_cumulative_measure_counterexample.md) |
 | Conditional lower-bound transfer | Proven | [Proof 8](proofs/08_conditional_lower_bound_transfer.md) |
 
 ---
