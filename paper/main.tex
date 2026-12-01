@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HP}{\mathrm{HP}}
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\Bool}{\mathrm{Bool}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{Subfunction Cut-Width, Multilinear Degree Extraction, and
+Representation-Theoretic Coefficient Rank for the Directed Hamiltonian Path Problem}
+\author{The Road to P \texorpdfstring{$\ne$}{!=} NP project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study structural and algebraic properties of directed Hamiltonian path
+and its critical-edge function.  We prove a single-cut residual bound, identify
+the lowest homogeneous component of two different Boolean functions, and give
+an exponential coefficient-matrix rank construction.  We also calculate the
+rank of a specified group-algebra convolution operator, while explicitly
+leaving its identification with a separately proposed concrete matrix
+unverified.  Counterexamples expose limitations of residual and slice measures,
+including a false proposed unate-residual formula.  None of these results
+establishes a superpolynomial lower bound for unrestricted Boolean circuits,
+nor do they prove \(\mathrm P\ne\mathrm{NP}\).
+\end{abstract}
+
+\section{Introduction}
+Directed Hamiltonian path is NP-complete; Karp's original reductions include
+directed Hamiltonian cycle, from which the path variant follows by a standard
+polynomial reduction \cite{karp1972}.  A superpolynomial unrestricted circuit
+lower bound for this problem would separate P from NP.  Such a lower bound is
+open.  Circuits of arbitrary depth and fan-out can share intermediate
+computations, so many restrictions or a high rank in one representation need
+not each require a separate gate.
+
+We separate exact theorems, finite computations, counterexamples, and open
+questions.  Coefficient matrices are algebraic objects, not circuit
+complexity measures without a further transfer theorem.  The connection
+between residuals and ordered branching programs is classical
+\cite{bryant1986}; an ordered branching-program argument does not automatically
+apply to unrestricted circuits.
+
+\section{Definitions and notation}
+Let \(v\ge2\), \(V=\{0,\dots,v-1\}\), and
+\(E=\{(i,j):i,j\in V,\ i\ne j\}\); put \(N=|E|=v(v-1)\).
+The variable corresponding to \(e\in E\) is \(x_e\).  For a permutation
+\(\pi\) let \(P_\pi=\{(\pi_i,\pi_{i+1}):1\le i<v\}\) and
+\(x_{P_\pi}=\prod_{e\in P_\pi}x_e\).  Define the Boolean function and
+the ordinary polynomial, respectively, by
+\[
+ H_v=\bigvee_{\pi\in S_v}\bigwedge_{e\in P_\pi}x_e,
+ \qquad
+ \HP_v=\sum_{\pi\in S_v}x_{P_\pi}.
+\]
+The two objects are not interchangeable: the sum counts paths, whereas
+\(H_v\) only tests existence.  The exact-path slice is
+\(f_v(x)=H_v(x)\land[|x|=v-1]\).
+
+For \(X\subseteq E\), let \(D_f(X)\) be the number of distinct Boolean
+functions on the \emph{retained} variables \(X\) obtained by assigning all
+variables in \(E\setminus X\).  Truth tables are compared on the same
+named variable set, including inessential variables.
+
+\section{Critical-edge functions}
+Fix \(e\in E\), and set \(H_b=H_v|_{x_e=b}\).  The critical-edge
+function is
+\[
+ P_e=H_v\land\neg H_0=x_e\land H_1\land\neg H_0.
+\]
+The identity follows from monotonicity and Shannon expansion.  Thus \(P_e\)
+holds exactly when a Hamiltonian path exists but no such path survives
+deletion of \(e\).
+
+For a fan-in-two Boolean circuit computing \(H_v\), use two copies with
+\(x_e\) fixed to zero and one and combine their outputs.  Consequently,
+with constant input values allowed,
+\begin{equation}\label{eq:reduction}
+ C_{\Bool}(P_e)\le 2C_{\Bool}(H_v)+O(1).
+\end{equation}
+This construction permits arbitrary depth, fan-out and internal sharing.
+Likewise \(C_{\Bool}(f_v)\le C_{\Bool}(H_v)+O(N\log v)\):
+a binary counter for the Hamming weight and comparison with \(v-1\)
+give the added circuit.
+
+\section{Single-partition residual bounds}
+\begin{theorem}\label{thm:cut}
+If \(f\) has a fan-in-at-most-two circuit with \(s\) gates, then
+\(D_f(X)\le2^{s+1}\).  Independently,
+\[
+ D_f(X)\le \min\bigl\{2^{N-|X|},\,2^{2^{|X|}}\bigr\}.
+\]
+\end{theorem}
+\begin{proof}
+Classify every wire by its syntactic input support as \(X\)-only,
+\(Y\)-only, or mixed, where \(Y=E\setminus X\); constant wires can be
+treated as \(Y\)-only.  For a fixed assignment to \(Y\), record the
+value of each \(Y\)-only input wire entering a mixed gate, and record
+the output bit if the output wire is \(Y\)-only.  Each mixed gate has at
+most one \(Y\)-only input: two such inputs would make its output
+\(Y\)-only.  Therefore at most \(s+1\) bits are recorded.  An induction
+in topological order shows that the record determines every mixed
+wire as a function of \(X\): \(X\)-only wires are already fixed
+functions, \(Y\)-only inputs have recorded values, and earlier mixed
+inputs are determined.  The output is thus determined, including the
+cases where it is \(X\)-only or \(Y\)-only.  The other two bounds count
+assignments to \(Y\) and all truth tables on \(X\), respectively.
+\end{proof}
+In particular, the often-suggested bound \(D_f(X)\le2^{|X|}\) is
+false in general: if \(f(y)=y\) and \(X=\varnothing\), the two
+residuals are the distinct constants zero and one.  The first trivial
+bound is at most \(2^N\), so
+this single-cut theorem alone gives at most a polynomial-in-\(v\)
+lower bound on circuit size for \(N=v(v-1)\).
+
+\section{Multilinear degree extraction}
+Every Boolean function \(f\) has a unique multilinear polynomial over
+\(\mathbb Q\),
+\[
+ \ML(f)=\sum_{S\subseteq E}a_Sx_S,\qquad
+ a_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}f(\mathbf1_T).
+\]
+This is Boolean-lattice M\"obius inversion.
+\begin{theorem}\label{thm:degree}
+Both \(\ML(H_v)\) and \(\ML(f_v)\) have zero homogeneous components
+below degree \(v-1\), and their degree-\((v-1)\) components equal \(\HP_v\).
+\end{theorem}
+\begin{proof}
+Every directed Hamiltonian path has \(v-1\) edges and distinct paths
+have distinct edge sets.  The union of two distinct path edge sets has
+at least \(v\) edges.  Expanding the OR defining \(H_v\) by
+inclusion--exclusion, a term indexed by one path contributes its
+monomial; a term indexed by at least two paths has degree at least
+\(v\), after reducing \(x_e^2\) to \(x_e\).  This proves the claim for
+\(H_v\).  The accepted inputs of \(f_v\) are exactly the individual
+path edge sets, hence
+\[
+ \ML(f_v)=\sum_{\pi\in S_v}x_{P_\pi}
+ \prod_{e\notin P_\pi}(1-x_e).
+\]
+Each summand has lowest-degree part \(x_{P_\pi}\), proving the claim
+for \(f_v\).
+\end{proof}
+Any statistic depending only on this homogeneous component assigns
+the same value to \(H_v\) and \(f_v\); it does not distinguish them.
+
+\section{Exponential coefficient-matrix rank}
+For \(E=A\sqcup B\) and \(P=\sum_S c_Sx_S\), define
+\(M_{A,B}(P)_{U,W}=c_{U\cup W}\), with \(U\subseteq A\) and
+\(W\subseteq B\).
+\begin{theorem}\label{thm:rank}
+There is a partition \(E=A\sqcup B\) with
+\[
+ \rank_{\mathbb Q} M_{A,B}(\HP_v)
+ \ge 2^{\lfloor(v-2)/2\rfloor}.
+\]
+\end{theorem}
+\begin{proof}
+Put \(m=\lfloor(v-2)/2\rfloor\).  Use the starting anchor \(0\),
+the pairs \((1,2),(3,4),\dots,(2m-1,2m)\), and the terminal anchor
+\(2m+1\).  If \(v=2m+3\), append the remaining vertex \(2m+2\) after
+the terminal anchor; otherwise no vertex remains.  For each
+\(I\subseteq[m]\), traverse the pairs in this order, choosing one of
+the two orientations within pair \(i\) according to whether \(i\in I\).
+Let \(A\) consist of both directed internal edges of every pair and
+let \(B=E\setminus A\).  Let \(U_I\) be the \(m\) internal edges of
+the resulting path, and \(W_I\) its remaining \(v-1-m\) connector
+edges.  These sets are distinct for distinct \(I\).
+
+The coefficient of \(x_{U_I\cup W_I}\) is one: its edges form exactly
+one directed Hamiltonian path.  If \(I\ne J\), choose a pair with
+opposite orientations.  In \(W_J\), a connector enters the first vertex
+of this pair and a connector leaves its second vertex.  The internal
+edge from \(U_I\) is reversed, so the first vertex has two incoming
+edges and the second has two outgoing edges.  Thus \(U_I\cup W_J\)
+is not a directed path edge set.  It has exactly \(v-1\) edges, so it
+cannot contain a different Hamiltonian path edge set either.  Its
+coefficient is zero.  The indexed submatrix is therefore the identity
+of order \(2^m\).
+\end{proof}
+This rank is an unconditional statement about \(\HP_v\), not a
+superpolynomial unrestricted Boolean circuit lower bound.  Even
+Theorem~\ref{thm:degree} does not supply the missing transfer.
+
+\section{Representation-theoretic rank calculation}
+The following is a theorem for a precisely specified operator, not yet
+an identification of an unspecified concrete coefficient matrix.
+Let \(m\ge2\), \(G=S_m\), \(H=\operatorname{Stab}(1)\), \(r=(1\,2\,\cdots\,m)\),
+\(c=r^{-1}\), and \(K_r=\sum_{p\in H}prp^{-1}\).  Conjugation by
+\(H\) enumerates each \(m\)-cycle exactly once: any such cycle has a
+unique cyclic expression beginning with \(1\).  Thus \(K_r\) is the
+central class sum of all \(m\)-cycles.
+\begin{proposition}\label{prop:group}
+The linear map \(L_{cK_r}:\mathbb Q[G]\to\mathbb Q[G]\) given by
+left multiplication has rank \(\binom{2m-2}{m-1}\).
+\end{proposition}
+\begin{proof}
+Left multiplication by \(c\) is invertible, so the rank equals that
+of \(L_{K_r}\).  Extend scalars to \(\mathbb C\), which preserves
+rank.  The regular representation decomposes as
+\(\bigoplus_\lambda V_\lambda^{\oplus d_\lambda}\).  By Schur's
+lemma the central element \(K_r\) acts on \(V_\lambda\) as the scalar
+ \(|\mathrm{Cl}(r)|\chi_\lambda(r)/d_\lambda\).
+The Murnaghan--Nakayama rule gives zero character on an \(m\)-cycle
+except for hook shapes \((m-k,1^k)\), where the character is
+\((-1)^k\); the hook-length formula gives dimension
+\(d_\lambda=\binom{m-1}{k}\) \cite{jameskerber1981}.
+Each nonzero block contributes \(d_\lambda^2\) to the rank.  Thus
+\[
+ \rank L_{cK_r}=\sum_{k=0}^{m-1}\binom{m-1}{k}^2
+ =\binom{2m-2}{m-1},
+\]
+the final equality being Vandermonde's identity.
+\end{proof}
+In the basis \(\{\delta_g:g\in G\}\), this operator has explicit
+entries
+\[
+ [L_{cK_r}]_{g,h}=\#\{p\in H:g= cprp^{-1}h\}.
+\]
+To transfer Proposition~\ref{prop:group} to a proposed matrix
+\(M^{(m)}\), one must prove that its concrete entries match these
+entries, up to invertible row and column changes.  No independent
+entrywise definition establishing that identification has been supplied;
+the claimed rank of that separate matrix therefore remains
+\emph{verification required}.
+
+\section{Unate residuals}
+A Boolean function is unate if every variable has a consistent
+monotonicity direction, possibly different across variables.  A
+proposed identity fixed the \(v-2\) non-\(e\) edges of a Hamiltonian
+path from \(s\) to \(t\) to one and claimed that the resulting \(P_e\)
+was \(x_e\land\neg x_{t,s}\), independent of all other free variables.
+It is false.
+
+For \(v=4\), take the path \(0\to1\to2\to3\), \(e=(1,2)\), and fix
+\(x_{01}=x_{23}=1\).  Set \(x_{12}=x_{02}=x_{21}=x_{13}=1\) and
+\(x_{30}=0\).  The path \(0\to2\to1\to3\) survives deletion of \(e\),
+so \(P_e=0\), while \(x_{12}\land\neg x_{30}=1\).  Hence the
+associated claimed residual count \((v-1)(v-2)\) is not established by
+that argument and is not asserted here.
+
+For \(n\) variables define \(\Psi^{\rm unate}_{k,i}(f)\) as the number
+of distinct residual functions obtained by fixing exactly \(k\)
+variables other than \(i\), with \(i\) essential and the residual
+unate; functions are compared on all \(n\) named variables.  For
+parity, every restriction leaves parity or its complement on the
+free variables.  If at least two variables remain, each is both
+increasing and decreasing on different edges of the Boolean cube, so
+the residual is not unate and the count is zero.  In contrast, for
+\(\mathrm{AND}_n\), fixing any \(k\) of the other \(n-1\) variables to
+one produces a different unate conjunction with \(i\) essential:
+\[
+ \Psi^{\rm unate}_{k,i}(\mathrm{AND}_n)\ge\binom{n-1}{k}
+ \qquad(0\le k\le n-1).
+\]
+Thus excluding parity does not make this measure circuit-chargeable.
+
+\section{Counterexamples and finite experiments}
+The residual count \(\Psi_{k,i}\) is defined as above without the
+unate condition, and \(\Psi_k=\max_i\Psi_{k,i}\).  The simple
+counting ceiling is \(\Psi_k(f)\le\binom nk2^k\).  A large count does
+not alone imply a large circuit.  In particular, if
+\(f=\mathrm{AND}_n\), then \(D_f(X)=2\) when \(X\ne E\), and
+\(D_f(E)=1\).  Hence for \(0\le k<n\),
+\[
+ \sum_{|X|=k}\log_2 D_f(X)=\binom nk,
+\]
+even though a fan-in-two AND circuit uses \(n-1\) gates.  This
+disproves naive summation of single-cut charges.
+
+The measure also fails an additive composition bound with a constant
+overhead.  Let \(n=2m\), let \(g\) and \(h\) be the conjunctions on
+the first and second \(m\) variables, respectively, and take \(k=2\).
+Using named-variable residuals,
+\[
+ \Psi_2(g)=\Psi_2(h)=1+(m-1)+\binom{m-1}{2},\qquad
+ \Psi_2(g\land h)=\binom{2m-1}{2}.
+\]
+The difference is \(m^2-2m-1\), which is unbounded.  The first
+count follows by fixing zero, one, or two of the other \(m-1\)
+variables of \(g\) to one and using variables outside \(g\) to pad the
+restriction to size two; restrictions producing constant zero do not
+retain an essential variable.  The second count comes from choosing
+two of the \(2m-1\) non-distinguished variables to fix to one.
+
+The exact-path slice and \(H_v\) have the same minimal true points,
+namely the path edge sets.  A signature depending only on minimal
+true points cannot distinguish them.  Majority also illustrates why
+many sensitive restrictions or balanced restrictions can arise from
+simple functions: at inputs of weight one below the threshold, all
+zero coordinates are sensitive; fixing enough inputs can leave a
+balanced threshold on the remaining variables.  These observations
+do not provide a gate-charging inequality.
+
+The project experiments enumerate exact truth tables rather than
+hashes.  For \(v=4\), \(e=(0,1)\), \(k=3\), the experiments obtain
+the following counts in the order \(H_4,P_e,f_4\):
+\[
+\begin{array}{lcc}
+ & \text{distinguished variable }e & \text{maximum over variables}\\
+\text{named residuals} & (1298,1298,912) & (1298,1298,912)\\
+\text{compact residuals} & (1298,1291,503) & (1298,1291,525).
+\end{array}
+\]
+The compact convention deletes fixed coordinates and renumbers the
+remaining truth table, so variable names can be lost when residuals
+from different restrictions are compared.  In each maximum the
+critical-edge function itself remains \(P_{(0,1)}\); only the
+distinguished variable varies.  Only the named-variable counts
+correspond to the standard \(\Psi_k\) defined above.  The two
+conventions must not be conflated, and neither finite enumeration is
+an asymptotic theorem.
+
+\section{Gate sharing}
+For any proposed global measure \(\mathcal M\), a useful circuit
+lower-bound method must \emph{prove}, not assume, an inequality of
+the form \(\mathcal M(f)\le\sum_{g\in C}w(g)\) for every circuit
+\(C\) computing \(f\), with a controlled total charge.  Arbitrary
+fan-out lets one gate contribute to many restrictions and different
+gates may jointly generate residuals; the AND example shows that
+charging each cut independently can overcount exponentially.
+Valid accounting must survive NOT and fan-in-two binary composition,
+arbitrary depth and restructuring, and should be tested against AND,
+OR, parity, majority, equality and threshold functions.  No such
+general gate-sharing theorem is claimed here.
+
+\section{Conditional lower-bound transfer}
+\begin{theorem}[Conditional]\label{thm:conditional}
+If there exist constants \(c,\epsilon>0\) and edges \(e_v\) such that
+\(C_{\Bool}(P_{e_v})\ge2^{cv^\epsilon}\) for all sufficiently large
+\(v\), then \(C_{\Bool}(H_v)\ge2^{\Omega(v^\epsilon)}
+=2^{\Omega(N^{\epsilon/2})}\), and \(\mathrm P\ne\mathrm{NP}\).
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:reduction} gives
+\(C_{\Bool}(H_v)\ge(C_{\Bool}(P_{e_v})-O(1))/2\).
+Since \(N=v(v-1)=\Theta(v^2)\), the stated asymptotic forms follow.
+If \(\mathrm P=\mathrm{NP}\), directed Hamiltonian path has a
+polynomial-time algorithm, and standard uniform computation
+unrolling yields polynomial-size circuits for every input length,
+contradicting the bound.  The premise remains unproved.
+\end{proof}
+
+\section{Open problems}
+\begin{enumerate}
+\item Find and prove a global measure that charges shared gates
+  without repeated charges across restrictions, or prove a concrete
+  obstruction to a precisely stated candidate.
+\item Identify an independently specified matrix \(M^{(m)}\) with
+  the convolution operator above, or determine why it differs.
+\item Determine which additional restrictions, if any, make a
+  useful critical-edge unate identity valid, and compute its exact
+  residual count.
+\item Find a valid connection, if one exists, between coefficient
+  rank or residual structure and unrestricted Boolean circuit size.
+\end{enumerate}
+
+\section{Conclusion}
+We have established a single-cut bound, a shared low-degree
+polynomial component, an explicit exponential coefficient-rank
+construction, and a rank formula for a specified convolution
+operator.  We have also recorded counterexamples and the unverified
+matrix identification.  The gate-sharing transfer and the
+superpolynomial circuit lower bounds required for
+\(\mathrm P\ne\mathrm{NP}\) remain open.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
