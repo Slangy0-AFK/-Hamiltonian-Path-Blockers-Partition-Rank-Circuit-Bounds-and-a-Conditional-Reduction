@@ -61,7 +61,7 @@ THEN P ≠ NP
 |--------|--------|-----------|
 | Single-partition residual-function bound | Proven | [Proof 1](proofs/01_single_partition_residual_bound.md) |
 | Exact multilinear degree identity | Proven | [Proof 2](proofs/02_multilinear_degree_identity.md) |
-| Exponential coefficient-matrix rank | Verification required | [Proof 3](proofs/03_exponential_coefficient_rank.md) |
+| Exponential coefficient-matrix rank | Verified | [Proof 3](proofs/03_exponential_coefficient_rank.md) |
 | Representation-theoretic rank calculation | Established (known result) | [Proof 4](proofs/04_representation_theoretic_rank.md) |
 | Unate residual parity elimination | Proven | [Proof 5](proofs/05_unate_residual_results.md) |
 | Slice measure obstruction (counterexample) | Proven | [Proof 6](proofs/06_slice_measure_obstruction.md) |
@@ -353,7 +353,7 @@ If you use results from this repository, please cite:
 @software{road_to_p_ne_np,
   author = {Your Name},
   title = {The Road to P ≠ NP: Structural and Algebraic Approaches to Boolean Circuit Lower Bounds},
-  year = {2024},
+  year = {2026},
   url = {https://github.com/Slangy0-AFK/The-Road-to-P-NP}
 }
 ```
@@ -368,7 +368,7 @@ This repository is licensed under the MIT License. See [LICENSE](LICENSE) for de
 
 ## Status
 
-**Last Updated**: 2024
+**Last Updated**: 2026-12-01
 
 **Next Research Target**: 
 
