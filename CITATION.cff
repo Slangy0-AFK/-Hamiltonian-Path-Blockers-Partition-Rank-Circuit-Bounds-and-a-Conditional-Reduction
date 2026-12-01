@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this project, cite the repository and the version consulted."
+title: "The Road to P ≠ NP"
+type: software
+authors:
+  - name: "The Road to P ≠ NP contributors"
+repository-code: "https://github.com/Slangy0-AFK/The-Road-to-P-NP"
+license: MIT
