@@ -32,6 +32,29 @@ The main open problem is to prove a circuit lower bound using **gate-sharing ana
 
 ---
 
+## 🎯 START HERE: The Conditional Theorem
+
+**This is the central research document for the entire project.**
+
+👉 **[Read THE_CONDITIONAL_THEOREM.md](THE_CONDITIONAL_THEOREM.md)** ⬅️
+
+This document proves:
+
+```
+IF C_Bool(P_e) ≥ 2^{cv^ε}  [hypothesis (H)]
+THEN P ≠ NP
+```
+
+**Status:**
+- ✅ The conditional theorem is fully proved
+- 🔓 Hypothesis (H) is the single missing link
+- ✅ 11 attempted routes to (H) are documented with precise obstructions
+- ✅ 7 general obstructions rule out entire classes of approaches
+
+**Key insight:** Proving P ≠ NP reduces to solving ONE specific mathematical problem.
+
+---
+
 ## What Has Been Established ✅
 
 | Result | Status | Reference |
@@ -44,6 +67,7 @@ The main open problem is to prove a circuit lower bound using **gate-sharing ana
 | Slice measure obstruction (counterexample) | Proven | [Proof 6](proofs/06_slice_measure_obstruction.md) |
 | Cumulative measure failure (counterexample) | Proven | [Proof 7](proofs/07_cumulative_measure_counterexample.md) |
 | Conditional lower-bound transfer | Proven | [Proof 8](proofs/08_conditional_lower_bound_transfer.md) |
+| **THE CONDITIONAL THEOREM** | ✅ **Fully Proved** | **[THE_CONDITIONAL_THEOREM.md](THE_CONDITIONAL_THEOREM.md)** |
 
 ---
 
@@ -138,14 +162,27 @@ road-to-p-not-equal-np/
 
 ## Quick Start
 
+### **0. THE CONDITIONAL THEOREM (CENTRAL DOCUMENT)**
+
+👉 **START WITH: [THE_CONDITIONAL_THEOREM.md](THE_CONDITIONAL_THEOREM.md)**
+
+This document:
+- Proves the conditional theorem: (H) ⟹ P ≠ NP ✅
+- Identifies the single missing hypothesis (H)
+- Documents 11 attempted routes with precise obstructions
+- Catalog of why common approaches fail
+- Clear roadmap for future research
+
+**Read this first to understand the whole project.**
+
 ### 1. Understand the Mathematics
 
-Start here:
+Then read the foundational material:
 - [Mathematical Notation](mathematics/notation.md)
 - [Formal Definitions](mathematics/definitions.md)
 - [Project Overview](docs/project_overview.md)
 
-### 2. Read the Established Results
+### 2. Read the Individual Proofs
 
 Each proof document is self-contained:
 - [Proof 1: Single-Partition Residual Bound](proofs/01_single_partition_residual_bound.md)

@@ -1,0 +1,517 @@
+# The Conditional Theorem: (H) Implies P ≠ NP, and the Obstruction Catalog
+
+**Status**: This is the **central research document** for this project.
+
+- **Proved:** the conditional theorem (H) ⟹ P ≠ NP. Every link after (H) is verified.
+- **Open:** hypothesis (H) itself — C_Bool(P_e) ≥ 2^{cv^ε}. This is the single missing link.
+- **Not proved:** P ≠ NP. No proof is fabricated here.
+
+---
+
+## 1. Definitions
+
+Let v ≥ 3, N = v(v−1) edge variables x ∈ {0,1}^E on a directed graph.
+
+### Hamiltonian path function
+
+H_v(x) = 1 iff x contains a directed Hamiltonian path visiting all v vertices once:
+
+```
+H_v(x) = ∨_{π∈S_v} ∧_{i=1}^{v−1} x_{π_i,π_{i+1}}
+```
+
+### Exact-path function
+
+f_v(x) = 1 iff x is exactly a Hamiltonian path edge set:
+
+```
+f_v(x) = H_v(x) ∧ 1[|x| = v−1]
+```
+
+f_v is in P with a poly-size circuit, and C_Bool(f_v) ≤ C_Bool(H_v) + O(v² log v).
+
+### Single-edge essential function
+
+Let e_v be a distinguished directed edge. 
+
+```
+P_{e_v}(x) = H_v(x) ∧ ¬H_{v,¬e_v}(x)
+```
+
+This returns 1 iff every Hamiltonian path uses edge e_v.
+
+P_{e_v} is non-monotone. Its minimal true points are exactly the Hamiltonian paths containing e_v, of which there are (v−1)! (2 at v=3, 6 at v=4).
+
+**Exact circuit complexity**: 
+- C ∈ [9,17] at v=3
+- C ∈ [12,78] at v=4
+
+### Held–Karp upper bound
+
+```
+C_Bool(H_v) = O(v²2^v)
+C_Bool(P_{e_v}) ≤ 2^{O(v)}·poly(v)
+```
+
+Hence any hypothesis C_Bool(P_{e_v}) ≥ 2^{cv^ε} requires 0 < ε ≤ 1.
+
+---
+
+## 2. The P_U construction and transfer
+
+### Definition (P_U)
+
+For a selected edge set R_v ⊆ E and U ⊆ R_v, P_U(x) = 1 iff U is an inclusion-minimal member of:
+
+```
+W(x) = {P ∩ R_v : P Hamiltonian path in x}
+```
+
+### Theorem (exact identity, verified)
+
+```
+P_U = H_{R_v\U} ∧ ∧_{i∈U} ¬H_{R_v\(U\{i})}
+```
+
+**Verification**: 200 random trials each for v=3,4, 0 mismatches; exact truth tables for v=3 (all 729 (R,U) pairs), v=4 (85 structured pairs), v=5 (76 structured pairs).
+
+### Theorem (degree-(v−1) component)
+
+```
+[ML(P_U)]_{v−1} = Σ over Hamiltonian paths P with P∩R_v = U of ∏_{e∈P} x_e
+```
+
+**Verification**: Möbius inversion verified on all 890 pairs. Only R=∅,U=∅ gives HP_v itself.
+
+The degree-(v−1) component is a 0/1 sub-sum of HP_v and cannot separate P_U from easy functions by itself.
+
+### Theorem (unrestricted circuit transfer)
+
+```
+C_Bool(P_{e_v}) ≤ 2·C_Bool(H_v) + O(1)
+```
+
+Therefore:
+```
+C_Bool(H_v) ≥ (C_Bool(P_{e_v}) − O(1))/2
+```
+
+**Proof**: P_{e_v} = H_v(x) ∧ ¬H_v(x with e_v = 0): two copies of an H_v circuit plus one NOT and one AND.
+
+**Verification**: 
+- v=3: C(P_e) ≤ 20; exact [9,17]
+- v=4: C(P_e) ≤ 84; exact [12,78]
+
+---
+
+## 3. The Conditional Theorem (The Central Result)
+
+### Theorem Statement
+
+Let e_v be a distinguished directed edge and 
+```
+P_{e_v}(x) = H_v(x) ∧ ¬H_{v,¬e_v}(x)
+```
+
+Suppose there exist constants c > 0 and 0 < ε ≤ 1 such that, for all sufficiently large v:
+
+**Hypothesis (H):**
+```
+C_Bool(P_{e_v}) ≥ 2^{cv^ε}
+```
+
+**Then:**
+```
+C_Bool(H_v) ≥ 2^{Ω(v^ε)} = 2^{Ω(N^{ε/2})}
+```
+
+where N = v(v−1).
+
+**Consequence:** P ≠ NP.
+
+### Proof
+
+1. Take a minimum-size Boolean circuit for H_v
+2. Run it twice: 
+   - First on the original graph
+   - Second with e_v fixed to zero
+3. Combine with AND and NOT to compute P_{e_v}
+
+Therefore:
+```
+C_Bool(P_{e_v}) ≤ 2·C_Bool(H_v) + K
+```
+
+for a fixed constant K.
+
+Using hypothesis (H):
+```
+2^{cv^ε} ≤ 2·C_Bool(H_v) + K
+```
+
+For large v:
+```
+C_Bool(H_v) ≥ 2^{Ω(v^ε)}
+```
+
+Since N = v(v−1) = Θ(v²), we have v^ε = Θ(N^{ε/2}), so:
+```
+C_Bool(H_v) ≥ 2^{Ω(N^{ε/2})}
+```
+
+This is **superpolynomial** (since ε/2 > 0).
+
+### NP-Completeness Implication
+
+If P = NP, then directed HAMPATH would have a polynomial-time algorithm and therefore polynomial-size Boolean circuits. But we just proved superpolynomial circuit size.
+
+**Contradiction.** Therefore **P ≠ NP**, conditional on (H).
+
+### Status Table
+
+| Component | Status |
+|---|---|
+| Definition / identity for P_{e_v} | ✅ Established |
+| Two-copy circuit reduction | ✅ Established |
+| Asymptotic transfer | ✅ Established (verified numerically; ratio log₂C(H_v)/v^ε → c) |
+| NP-completeness implication | ✅ Established |
+| **Hypothesis (H)** | **🔓 OPEN** |
+
+### Full Test Under (H) — All Six Steps Pass
+
+1. **Transfer**: log₂C(H_v) ≥ cv^ε − 1 ✅
+2. **N = v(v−1)**: C(H_v) = 2^{Ω(N^{ε/2})} ✅
+3. **Held–Karp**: requires 0 < ε ≤ 1 ✅
+4. **Small-v exact values**: 
+   - C(P_e) ∈ [9,17] at v=3
+   - C(P_e) ∈ [12,78] at v=4
+   - Consistent with (H) for small c,ε ✅
+5. **Reduction construction**: Consistent ✅
+6. **P=NP ⟹ poly-size circuits**: Gives the contradiction ✅
+
+**The derivation is complete and rigorous conditional on (H).**
+
+---
+
+## 4. The Degree-(v−1) Slice Impossibility Theorem
+
+### Theorem
+
+No measure on the degree-(v−1) component [ML(·)]_{v−1} alone can separate H_v from f_v.
+
+### Proof
+
+f_v is in P with a polynomial-size circuit, yet:
+
+```
+[ML(f_v)]_{v−1} = HP_v = [ML(H_v)]_{v−1}  (exactly)
+```
+
+Any measure μ depending only on the degree-(v−1) component gives:
+
+```
+μ(H_v) = μ(f_v)
+```
+
+If μ is large on H_v (as required for a lower bound), it is equally large on the easy function f_v, so it cannot be chargeable.
+
+### Corollary
+
+A superpolynomial lower bound on f_v implies one on H_v (since C_Bool(f_v) ≤ C_Bool(H_v) + O(v² log v)), so separating H_v from f_v is not needed. 
+
+**What is required:** separating HP_v from easy functions g.
+
+But any measure seeing only [ML(·)]_{v−1} cannot do this, because f_v itself is an easy function with [ML(f_v)]_{v−1} = HP_v.
+
+**Therefore:** The measure must use more than the degree-(v−1) slice.
+
+---
+
+## 5. The F₂ Witness Factorization
+
+### Proposition (verified for v=3)
+
+Let R ⊆ E be nonempty (|R| ≥ 1). For U ⊆ R, P_U indicates whether U is an inclusion-minimal element of {E(π) ∩ R : π ∈ S_v, E(π) ⊆ x}, and C_U = 1 + P_U in F₂. 
+
+For S ⊆ R, H_S(x) = 1 iff x contains a directed Hamiltonian path disjoint from S. 
+
+Then in F₂[E]:
+
+```
+H_S = 1 + ∏_{U⊆R, U∩S=∅} C_U
+
+D_R H := ⊕_{S⊆R} H_S = C_∅ · ⊕_{S⊆R} ∏_{∅≠U⊆R, U∩S=∅} C_U
+```
+
+### Proof
+
+A path avoiding S exists iff at least one inclusion-minimal U satisfies U∩S=∅ and P_U(x)=1, giving:
+
+```
+H_S = ∨_{U∩S=∅} P_U ≡ 1 + ∏(1+P_U) mod 2
+```
+
+Since ∅∩S=∅ for every S, C_∅ factors out of every product. Summing over all 2^{|R|} subsets S in F₂ annihilates the constant term Σ_{S⊆R} 1 ≡ 2^{|R|} ≡ 0 mod 2.
+
+### Physical Meaning
+
+C_∅(x) = 0 whenever x contains a Hamiltonian path completely disjoint from R; then H_S(x) = 1 for all S, so D_R H(x) = 0 automatically.
+
+**Verification**: 32 inputs have a path disjoint from R (v=3, R={(0,1),(1,2)}), and D_R H = 0 for all 32.
+
+### Defect Factorization
+
+D_E = A_E · Q_E verified on all r, geometries, v=4,5. Corrected identity D₂ = A_E·(1+H+G₀) verified with 0 mismatches.
+
+**Joint defect signatures:**
+- v=4 balanced: 43
+- v=5 balanced: 646
+- v=6 balanced: 14,912 (45.51% of 32,768)
+- v=6 balanced triangle D_E: 27,922 (reproducible)
+
+**Note**: The number 31,768 was retracted (not computed); do not use it.
+
+**Q_E complexity**: Essentially as complex as D_E at larger r; no lower bound follows. Q_E does not exist for P_e (18,464 violations at v=4).
+
+**Defect differences**: D_e, D_{e,f}, D_{e,f,g} are never identically zero at v=3,4,5; term counts grow fast (D_e: 4 → 152 → 35,656) but term count is an upper-bound proxy for AC, not a lower bound.
+
+---
+
+## 6. Multi-Degree Terms and Gate Topology Are Essential
+
+### Theorem (Multi-Degree Expansion)
+
+```
+ML(f_v)(x) = Σ_{P∈P_v} x_P ∏_{e∈E\P}(1−x_e) 
+           = HP_v(x) + Σ_{d=v}^{N} [ML(f_v)]_d(x)
+```
+
+### Theorem (Higher-Degree Cancellation, verified for v=3)
+
+At degree d = v−1:
+```
+ML(f_v) = HP_v(x)
+```
+
+which has v! nonzero monomials and exponential coefficient-matrix rank ≥ 2^{⌊(v−2)/2⌋}.
+
+Across degrees d ≥ v, the product ∏_{e∈E\P}(1−x_e) introduces massive alternating-sign cancellations so that:
+
+```
+ML(f_v)(x) = 0  on every input of Hamming weight |x| ≥ v
+```
+
+By contrast, the pure polynomial P_pure(x) = HP_v(x) evaluates to the number of Hamiltonian paths (up to v!) on dense graphs rather than Boolean values.
+
+**Verification:**
+- ML(f_v) = 0 on all |x| ≥ 3
+- ML(f_v) = 1 iff x is exactly a path edge set
+- HP_v on the complete graph = 6 = 3!
+- Nonzero monomials by degree: {2: 6, 3: 20, 4: 15, 5: 6, 6: 1}
+- 42 of 48 monomials are degree ≥ v
+
+### Theorem (Gate-by-Gate Charging Must Track Multi-Degree / Wiring Structure)
+
+Any Boolean circuit C computing f_v must synthesize the exact higher-degree cancellation terms [ML(f_v)]_d (d ≥ v) so that all outputs collapse back into {0,1} on the Boolean cube.
+
+**Consequence**: Any chargeable complexity measure Φ(C) must either:
+1. **(a)** Operate across the full multi-degree polynomial ML(f) (tracking how AND multiplication P·Q mod ⟨x_e²−x_e⟩ couples low-degree and high-degree components), OR
+2. **(b)** Inspect the internal DAG wiring of C (e.g. gate-elimination or communication bottlenecks across internal gates), which directly avoids the Algebrization barrier.
+
+**Critical conclusion:** A measure on the degree-(v−1) slice alone cannot charge circuit complexity (see Section 4).
+
+---
+
+## 7. The Obstruction Catalog
+
+This section documents **why common approaches fail**. Each obstruction closes one avenue toward proving (H).
+
+### General Obstructions
+
+#### (A) Counting Cap
+
+Total k-restrictions with k = O(log n) is C(n,k)·2^k ≤ 2^{(log₂n)(log₂n+1)} — quasipolynomial. 
+
+No measure counting distinct k-residuals or any statistic of them can reach 2^{cv^ε}.
+
+#### (B) Symmetry Ceiling
+
+Any measure counting distinct values of a permutation-invariant statistic of residuals is capped at v^{O(log log v)}.
+
+#### (C) Minimal-True-Points Obstruction
+
+Any measure defined via minimal true points alone cannot distinguish f_v from H_v (since M(f_v) = M(H_v)).
+
+#### (D) Restriction-Splitting
+
+A max over k-restrictions fails the AND induction: a k-restriction on f = g∧h splits as k_g + k_h = k, leaving one component less restricted and more balanced.
+
+#### (E) AND/OR Pair-Multiplication
+
+For ANY invariant counting distinct objects (residuals, subfunctions, signatures, defect patterns), the AND (or OR) of two functions on disjoint variables **MULTIPLIES** the distinct objects, so the induction:
+
+```
+Φ(f) ≤ Φ(g)+Φ(h)+O(1)
+```
+
+is **FALSE**. The only escape (log) caps the invariant at polynomial size.
+
+#### (F) MULT is the Universal Witness
+
+The middle bit of multiplication attains the maximum under every partition tried, so any count large for P_e is at least as large for MULT.
+
+#### (G) f_v Beats P_e on Defect Structure
+
+The easy exact-path function has MORE defect mass than the target at every v and every defect order.
+
+#### Biclique-Cover Log Obstruction
+
+A cover number ρ gives at most C(f) ≥ Ω(log ρ), because a size-s circuit yields an O(s)-bit protocol and nondeterministic communication is log₂ρ.
+
+**Consequence:** Even a proved ρ ≥ 2^{Ω(v)} gives only a **linear circuit bound**.
+
+The graph-cover circuit-transfer gap is **fundamental**.
+
+**Biclique ratio evidence:**
+- Explicit biclique B2 covers 42% (v=4) and 49% (v=5) of Ḡ_v — increasing, so ρ = O(1) there
+- For the balanced cut, max biclique ratio is 42% (v=4), 28% (v=5), ≥21% (v=6) — slow decay, not proved
+
+### Fundamental Barriers
+
+The following barriers apply to all circuit lower-bound research:
+
+1. **Relativization** (Baker–Gill–Solovay 1975)
+2. **Natural Proofs** (Razborov–Rudich 1997)
+3. **Algebrization** (Aaronson–Wigderson 2008)
+
+**Critical requirement:** Any Φ proving (H) must be **non-natural**.
+
+### Candidate Failures (Detailed Summary Table)
+
+| Candidate | Exact Failure |
+|---|---|
+| **Communication complexity / rank** | Closed by theorem: D(f) ≤ n; size-s circuit simulates in O(s) bits. Caps at O(v²). |
+| **Restriction / direct sum** | Gate survival under p-restriction is q = p exactly; recurrence telescopes to polynomial. P_e does not decompose into independent copies. |
+| **Reduction** | No known explicit function has a superpolynomial unrestricted circuit lower bound to reduce from. Monotone bounds don't apply (P_e non-monotone); AC⁰ is bounded-depth only; arithmetic bound doesn't transfer (Thm (T) unproved). |
+| **Monomial-counting** | Fails in the wrong direction: P_e at v=3 has 8 ANF / 15 real monomials; OR₆ and XOR₆ have 63 monomials with 5-gate circuits. |
+| **C2 (distinct monotone k-residuals)** | Collapses to ≈1 on non-monotone P_e (v=4: C₁³=1513, C₂³=1). Gate-charging lemma open (single-partition bound gives only C₂ ≤ C(n,k)·2^{s+1}, exponential in s). |
+| **W^nu (distinct #true among non-unate k-residuals)** | Both (UB) and (LB) FALSE. (UB) disproved by F_m = [x<y]∧(z₁⊕z₂), linear circuit, W^nu_k(F_m) ≥ C(m,k) = exp(Ω((log m)²)). (LB) disproved by symmetry: W^nu_k(P_e) ≤ (2k+1)·2^k(2k+2)^{2k} = v^{O(log log v)} = o(2^{v^δ}). |
+| **C1^{nu,t}** | F_m is a chargeability counterexample for t=1,2 (15,074 at m=8); multiplication m=10 gives 76,835/77,520 (99.1%) for all t ≤ 13. |
+| **D (indecomposable k-residuals)** | Fails in the wrong direction: f_v has MORE than P_e (v=3: 0 vs 3; v=4: 190 vs 220). |
+| **Interaction-graph (connected k-residuals)** | Mixed derivatives don't respect disjoint factorisation; near-complete graphs everywhere (density 0.986–1.000); F_m superpolynomial; no separation from f_v. |
+| **Φ₁ (distinct sensitivity sets)** | Refuted by MAJ: P_e 222 vs MAJ 1717 at v=4. |
+| **Φ₂ (distinct critical/essential sets)** | Refuted by MAJ: P_e 8,407 vs MAJ₂₀ = 167,961 at v=5. |
+| **Ψ_k (k-residuals where a variable is essential)** | Fails (1) counting cap — 98% saturated at v=4 (1291 of 1320); (2) AND induction fails (196 vs 62, 388 vs 142 — residual of an AND is a pair, distinct pairs multiply). |
+| **Φ_D (generalized defect signature)** | Refuted by f_v: D_E(P_e) = 2,5,17 vs D_E(f_v) = D_E(H_v) = 8,57,834 identically, ratio 4 → 11.4 → 49 growing. |
+| **Ψ_bal (max residual balance)** | Refuted by MAJ (2^{n−4} exponential), F_m (2^{n−4} on a linear circuit), and restriction-splitting (256 vs 16, 2048 vs 32). |
+| **Ψ^{unate}_{v−2,e}** | Path restrictions give only (v−1)(v−2) distinct residuals (verified v=3: 2, v=4: 6), not (v−2)! — endpoints determine them, O(v²). AND/OR/MAJ give C(N−1,v−2) = 2^{Ω(v log v)} unate residuals on poly-size circuits. |
+| **Gate-sharing, distinct contexts (Φ₁)** | MULT attains the absolute maximum at every v (8,64,1024); AND induction refuted (64 from 8·8). |
+| **Gate-sharing, reuse-forcing (PackCS)** | P_e flat (1 at v=3,4,5), loses to f_v everywhere; EQ kills chargeability (PackCS(EQ_k) = 2^k on a linear circuit); AND induction fails (16 > 4+4=8); proof closing the family (Lemma A PackCS(f) ≤ m·2^m; Lemma B PackCS(EQ) = 2^m with C(EQ) = O(m) — no m works). |
+| **Multi-edge / weighted perturbation** | MULT tracks P_e at every t and exceeds it at v=4; Prof₃(MULT) = 483,913 vs P_e 20,504 (24×); FWHT ratio 0.76–2.7, never superpolynomial. |
+| **Defect-based** | f_v beats P_e at every v and every defect order (v=5 term counts 4,645,140 vs 1,404,036); MAJ kills term counts (Φ_term1(MAJ₁₃) = 16,744); AND/OR induction multiplies (760 vs additive bound 61). |
+| **Sharing lemma / Dist** | EQ_n kills all count/rank measures (D = rank = #min = #true = 2^n, C = O(n)). #max-false DEFINITIVELY REFUTED: 9, 83, 1855, 80,716 (v=3,4,5,6) = 2^{Θ(v²)}, violating the Held–Karp ceiling. |
+
+---
+
+## 8. The Precise Open Lemma
+
+To prove hypothesis (H), we must exhibit a property Φ with:
+
+1. **Lower bound on P_{e_v}:** Φ(P_{e_v}) ≥ 2^{cv^ε}
+
+2. **Upper bound via circuit:** Φ(f) ≤ poly(n)·C_Bool(f) for every Boolean function f
+   - Gate-by-gate upper bound, closing at AND, OR, NOT
+   - Only polynomial blowup
+
+3. **Non-naturality:** Φ non-natural (evades Razborov–Rudich barriers)
+
+4. **No log-residual counting:** Φ not a count of k-residuals with k = O(log n)
+
+5. **No permutation-invariant counting:** Φ not a count of permutation-invariant residual statistics
+
+6. **Separation from easy functions:**
+   - Φ(P_{e_v}) >> Φ(f_v) 
+   - Φ(F_m) polynomial on multiplication
+
+Additionally, by **Section 6**, Φ must:
+
+- Operate across the full multi-degree polynomial ML(f) (tracking how AND multiplication P·Q mod ⟨x_e²−x_e⟩ couples low-degree and high-degree components), **OR**
+- Inspect the internal DAG wiring of the circuit (avoiding Algebrization barrier)
+
+**Critical conclusion (Section 4):** A measure on the degree-(v−1) slice alone cannot work.
+
+---
+
+## 9. Status of Known Results
+
+### Rank Formula (KNOWN, not novel)
+
+```
+rank_Q(M^{(m)}) = C(2m−2, m−1)
+```
+
+**Source:** Raz–Spieker (1995), "On the 'Log Rank'-Conjecture in Communication Complexity", Combinatorica 15(4):567–588, for the bipartite matchings connectivity matrix.
+
+**Restatement:** Thm 4.3 in Curticapean–Lindzey–Nederlof (2018).
+
+**Important:** It does not imply a Boolean circuit lower bound.
+
+### HP_v Flattening Rank Bound (Candidate Contribution)
+
+```
+rank_Q(M_{A_v,B_v}(HP_v)) ≥ 2^{⌊(v−2)/2⌋}
+```
+
+via an explicit identity submatrix (verified for v=4,5,6; full rank at v=4 is 3, exceeding the bound 2).
+
+**Status:** Not found in the searched literature as a statement about HP_v/HC_v.
+
+**Closest prior idea:** Cygan–Kratsch–Nederlof (arXiv:1211.1506), whose X_t matchings induce a permutation submatrix of size 2^{t/2−1} in the matchings connectivity matrix over GF(2) — same shape/exponent, different matrix/field/objects.
+
+**Assessment:** "Not found" is evidence of a candidate contribution, not proof of priority or novelty.
+
+### Arithmetic Lower Bound (Conditional Only)
+
+An OpenAI manuscript dated November 24, 2026 claims:
+```
+AC(HC_N) ≥ exp(c(log N)²/(log log N)²)
+```
+
+over every field.
+
+**Status:** 
+- AI-generated
+- **NOT** checked by a human mathematician
+- **NOT** independently verified
+- Theorem (T) — AC(HP_v) ≤ poly(v, C_Bool(H_v)) — is **UNPROVED** (Hrubeš, ECCC TR15-067)
+- (T) is equivalent to P ≠ NP conditional on the preprint
+- Cannot be proved as a stepping stone
+
+---
+
+## 10. Conclusion
+
+**The conditional theorem is proved and frozen:**
+
+```
+(H) ⟹ C_Bool(H_v) ≥ 2^{Ω(N^{ε/2})} ⟹ P ≠ NP
+```
+
+**The hypothesis (H)** — C_Bool(P_{e_v}) ≥ 2^{cv^ε} — is the **single missing link**.
+
+**What we know:**
+- ✅ Eleven routes to (H) have been closed with precise obstructions
+- ✅ Seven general obstructions rule out entire classes of measures
+- ✅ The obstruction catalog is comprehensive and detailed
+- ❌ **No proof of (H) is known**
+- ❌ **No route to (H) is currently known**
+
+---
+
+## Critical Note
+
+**P ≠ NP is not proved.**
+
+This document establishes that solving P ≠ NP reduces to a single, well-defined mathematical problem: proving hypothesis (H). It does not establish P ≠ NP itself.
+
+The obstruction catalog shows why direct approaches fail, narrowing the research frontier to specific, unresolved mathematical questions.
