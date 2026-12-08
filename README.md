@@ -31,6 +31,43 @@ Under (H), this gives `C_Bool(H_v) >= 2^(Omega(v^epsilon))` for infinitely many 
 **Important status:** The implication above is the proved conditional result; it is **not** a proof that P ≠ NP. The hypothesis (H) remains open. Also, because `U = empty set` is allowed and `P_empty = NOT H_v`, (H) is equivalent, up to the exponent, to a stretched-exponential lower bound for HAMPATH itself. The blocker notation does not make that lower-bound problem easier by itself.
 
 **Full definitions, construction details, and proof:** [The Conditional Theorem](THE_CONDITIONAL_THEOREM.md).
+
+## General barrier: representation transfer
+
+**Barrier principle.** A lower bound in one computational representation does
+not automatically become a lower bound in another. Such a transfer requires
+a separate theorem that connects the representations and accounts for the
+cost of conversion.
+
+This matters throughout circuit-complexity research. In this project:
+
+- The coefficient-matrix rank bound for the counting polynomial (HP_v)
+  applies to that polynomial and the fixed incident-to-0 partition. It is
+  not a rank bound for the multilinear representative of the Boolean
+  function (H_v).
+- The Fermat-power construction gives an arithmetic circuit whose values
+  agree with (H_v) on Boolean inputs. The resulting polynomial need not
+  be the unique multilinear representative of (H_v).
+- The rank of a communication matrix gives a communication lower bound
+  for its chosen partition. It does not, by itself, give a strong
+  unrestricted Boolean-circuit lower bound.
+- An arithmetic-circuit lower bound does not automatically transfer to
+  unrestricted Boolean circuits.
+
+**What is established here:** these are specific representation gaps in
+the proposed transfers, and the cited rank and circuit statements have
+the scopes described in the linked proofs.
+
+**What is not claimed:** this is not an impossibility theorem saying that
+such transfers can never be proved. A valid conversion theorem may still
+exist. The barrier is that the conversion must be proved rather than
+assumed. This principle is methodological; it is not itself a proof of
+P ≠ NP or a new circuit lower bound.
+
+See [the Boolean–counting comparison](rank_work/boolean_counting_transfer.md)
+and [the obstruction catalog](THE_CONDITIONAL_THEOREM.md#7-the-obstruction-catalog)
+for the concrete HAMPATH examples.
+
 ---
 
 This repository studies directed Hamiltonian paths, related blocker predicates,
