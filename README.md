@@ -4,34 +4,33 @@
 
 **Theorem (conditional).** If the hypothesis below is true, then **P ≠ NP**.
 
-Let (H_v) be the Boolean function that is 1 exactly when a directed graph on (v) vertices contains a Hamiltonian path. For a vertex set (U), define
+Let `H_v` be the Boolean function that is 1 exactly when a directed graph on `v` vertices contains a Hamiltonian path. For a vertex set `U`, define
 
 ```
-P_U(x) = ¬H_{R_v\U}(x) ∧ ∧_{i∈U} H_{R_v\(U\{i})}(x).
+P_U(x) = NOT H_(R_v\U)(x) AND AND_(i in U) H_(R_v\(U\{i}))(x).
 ```
 
-This tests whether deleting (U) destroys every Hamiltonian path, while restoring any one deleted vertex brings a Hamiltonian path back.
+This tests whether deleting `U` destroys every Hamiltonian path, while restoring any one deleted vertex brings a Hamiltonian path back.
 
-**Open hypothesis (H).** There are constants (epsilon,k>0) and vertex sets (U_v), with (|U_v|\leq v^k), such that
-
-```
-C_Bool(P_{U_v}) ≥ 2^(v^ε)
-```
-
-for infinitely many values of (v).
-
-**Proof of the conditional implication.** Each of the (|U|+1) Hamiltonian-path tests in (P_U) can be implemented using a copy of an (H_v) circuit, with deleted-vertex inputs fixed or padded. Therefore
+**Open hypothesis (H).** There are constants epsilon,k > 0 and vertex sets `U_v`, with `|U_v| <= v^k`, such that
 
 ```
-C_Bool(P_U) ≤ (|U|+1) C_Bool(H_v) + O(|U|+1).
+C_Bool(P_(U_v)) >= 2^(v^epsilon)
 ```
 
-Under (H), this gives (C_Bool(H_v)\geq 2^{\Omega(v^\epsilon)}) for infinitely many (v). Thus HAMPATH has no polynomial-size circuit family, so (NP\not\subseteq P/poly). Since (P\subseteq P/poly), it follows that **P ≠ NP**.
+for infinitely many values of `v`.
 
-<badge color="warning">The hypothesis is unproved</badge> The implication above is the proved conditional result; it is **not** a proof that P ≠ NP. Also, because (U=\varnothing) is allowed and (P_\varnothing=\neg H_v), (H) is equivalent, up to the exponent, to a stretched-exponential lower bound for HAMPATH itself. The blocker notation does not make that lower-bound problem easier by itself.
+**Proof of the conditional implication.** Each of the `|U|+1` Hamiltonian-path tests in `P_U` can be implemented using a copy of an `H_v` circuit, with deleted-vertex inputs fixed or padded. Therefore
+
+```
+C_Bool(P_U) <= (|U|+1) C_Bool(H_v) + O(|U|+1).
+```
+
+Under (H), this gives `C_Bool(H_v) >= 2^(Omega(v^epsilon))` for infinitely many `v`. Thus HAMPATH has no polynomial-size circuit family, so `NP is not a subset of P/poly`. Since `P is a subset of P/poly`, it follows that **P ≠ NP**.
+
+**Important status:** The implication above is the proved conditional result; it is **not** a proof that P ≠ NP. The hypothesis (H) remains open. Also, because `U = empty set` is allowed and `P_empty = NOT H_v`, (H) is equivalent, up to the exponent, to a stretched-exponential lower bound for HAMPATH itself. The blocker notation does not make that lower-bound problem easier by itself.
 
 **Full definitions, construction details, and proof:** [The Conditional Theorem](THE_CONDITIONAL_THEOREM.md).
-
 ---
 
 This repository studies directed Hamiltonian paths, related blocker predicates,
