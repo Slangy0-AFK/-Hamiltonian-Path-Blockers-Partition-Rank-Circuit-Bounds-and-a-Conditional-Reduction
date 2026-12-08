@@ -34,7 +34,7 @@ HP_v = ∑_{π ∈ S_v} m_π
 **Key Property**: 
 - HP_v has exactly v! terms (one per permutation)
 - Each term has degree v−1
-- Distinct directed Hamiltonian paths have disjoint edge sets (at most |edge set| ≥ v−1 edges per path)
+- Different Hamiltonian paths can share individual arcs, but two distinct Hamiltonian paths have different full edge sets; the union of their edge sets contains at least v arcs.
 
 **Relationship to H_v**: 
 - When viewed over {0, 1}, H_v and HP_v represent the same Boolean function
@@ -42,6 +42,8 @@ HP_v = ∑_{π ∈ S_v} m_π
 - The multilinear expansion of H_v has [ML(H_v)]_{v−1} = HP_v
 
 ---
+
+**Correction on edge sets**: Distinct paths are not arc-disjoint. The fact used in the degree-(v−1) argument is that two distinct Hamiltonian path edge sets have a union of size at least v, not that they are disjoint.
 
 ## Critical-Edge Function
 
@@ -229,3 +231,14 @@ This is because:
 3. No known polynomial-time algorithm computes H_v using 2^{Ω(N^{ε/2})} gates for any fixed ε > 0
 
 **Current Status**: This is the main target. It has not been proved.
+
+
+## Boolean–Counting Rank Comparison
+
+For the partition in which A consists of all arcs entering or leaving vertex 0 and B consists of all other arcs, the Hamiltonian-path counting polynomial satisfies
+
+    rank_F(M_{A,B}(HP_v)) ≤ v(v−1)
+
+over every field. A path uses either one incident arc at vertex 0 (if 0 is an endpoint) or one incoming and one outgoing arc with distinct other endpoints (if 0 is internal), giving at most 2(v−1)+(v−1)(v−2)=v(v−1) nonzero rows.
+
+For each size v, choose a prime p>v!. On Boolean inputs, Fermat's little theorem gives H_v=HP_v^(p−1) over F_p. Repeated squaring adds O(log p) gates to an arithmetic circuit for HP_v. This circuit computes the same Boolean function on the cube, but its output polynomial need not be multilinear. It therefore does not determine the coefficient rank of ML(H_v). See [the detailed comparison note](../rank_work/boolean_counting_transfer.md).
