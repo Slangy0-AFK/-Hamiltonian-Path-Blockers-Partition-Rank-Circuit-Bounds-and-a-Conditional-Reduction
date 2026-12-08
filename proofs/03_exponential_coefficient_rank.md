@@ -1,6 +1,11 @@
 # Proof 3: Exponential Coefficient-Matrix Rank Lower Bound
 
-**Theorem**: For the Hamiltonian-path polynomial HP_v and a carefully chosen partition E = A_v ⊔ B_v, the coefficient matrix M_{A_v, B_v}(HP_v) has the following rank:
+**Status: incomplete draft, not a proof.** The purported identity
+submatrix below is not explicitly constructed, and the draft mistakenly
+assigns edges internal to S to A_v even though A_v contains only S-to-T
+edges. The following is a candidate statement, not an established result.
+
+**Candidate statement**: For the Hamiltonian-path polynomial HP_v and a carefully chosen partition E = A_v ⊔ B_v, the coefficient matrix M_{A_v, B_v}(HP_v) has the following rank:
 
 ```
 rank_ℚ(M_{A_v, B_v}(HP_v)) ≥ 2^⌊(v−2)/2⌋
@@ -13,13 +18,13 @@ rank_ℚ(M_{A_v, B_v}(HP_v)) ≥ 2^⌊(v−2)/2⌋
 **Parameter Setup**:
 ```
 m = ⌊(v−2)/2⌋
-q = v − 1 − m
+q = v − m
 ```
 
-For v = 4: m = 1, q = 2
-For v = 5: m = 1, q = 3  
-For v = 6: m = 2, q = 3
-For v = 7: m = 2, q = 4
+For v = 4: m = 1, q = 3
+For v = 5: m = 1, q = 4
+For v = 6: m = 2, q = 4
+For v = 7: m = 2, q = 5
 
 **Partition Strategy**:
 
@@ -37,7 +42,7 @@ Divide the vertices into groups:
 All edges that go FROM a vertex in S to a vertex in T:
 ```
 A_v = {x_{ij} : i ∈ S, j ∈ T}
-|A_v| = m · q = m · (v − 1 − m)
+|A_v| = m · q = m · (v − m)
 ```
 
 **Edge Set B_v**: 
@@ -99,7 +104,7 @@ For a path using all q vertices in T in a specific order π|_T ∈ S_q (after th
 
 ## Identifying the Identity Submatrix
 
-**Claim**: The submatrix M[A, B] contains a 2^m × 2^m identity submatrix.
+**Unproved claim**: The submatrix M[A, B] contains a 2^m × 2^m identity submatrix.
 
 **Justification**:
 
@@ -162,31 +167,31 @@ rank_ℚ(M_{A_v, B_v}(HP_v)) ≥ 2^m = 2^⌊(v−2)/2⌋
 
 ---
 
-## Numerical Examples
+## Numerical Examples (conditional on the construction)
 
 **For v = 4** (N = 12 variables):
 - m = ⌊2/2⌋ = 1
 - q = 3
 - 2^m = 2
-- Rank ≥ 2
+- Would imply rank ≥ 2
 
 **For v = 5** (N = 20 variables):
 - m = ⌊3/2⌋ = 1  
 - q = 4
 - 2^m = 2
-- Rank ≥ 2
+- Would imply rank ≥ 2
 
 **For v = 6** (N = 30 variables):
 - m = ⌊4/2⌋ = 2
-- q = 3
+- q = 4
 - 2^m = 4
-- Rank ≥ 4
+- Would imply rank ≥ 4
 
 **For v = 10** (N = 90 variables):
 - m = ⌊8/2⌋ = 4
 - q = 6
 - 2^m = 16
-- Rank ≥ 16
+- Would imply rank ≥ 16
 
 ---
 
@@ -201,7 +206,7 @@ Reasons:
 
 **What This Tells Us**:
 - The Hamiltonian polynomial has strong algebraic structure
-- This structure is fundamental: at the polynomial level, HP_v requires exponential rank
+- The proposed construction, if completed, would establish exponential rank for this partition
 - If this algebraic structure could be "charged" to a circuit computing it, we'd get a lower bound
 - The challenge is exactly this charging—accounting for gate sharing
 
@@ -209,11 +214,11 @@ Reasons:
 
 ## Status
 
-**Theorem Status**: ✅ **Established (with caveat)**
+**Theorem Status**: **Unverified**
 
-The algebraic rank result is proven.
+The construction above does not prove the claimed algebraic rank result.
 
-**Assumption Required**: The coefficient matrix construction uses a specific partition. The result is unconditional for HP_v, but only applies to this particular coefficient matrix, not all matrices.
+The claimed construction uses a specific partition, not all matrices.
 
 **Missing Link**: To convert this to a circuit-size lower bound, we need a theorem proving that any circuit computing H_v must have its gate structure reflect (or be charged based on) this algebraic rank. This is the **gate-sharing problem**.
 

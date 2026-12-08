@@ -1,5 +1,12 @@
 # k = 2v-5 pure rows: position rule PROVED for interior blocks (v>=9); Gram PD proved for pure-in / pure-out separately for all v>=9
 
+**Later development:** [joint_pure_proof.md](joint_pure_proof.md) presents
+a general determinant proof of joint pure independence for v ≥ 9. The
+open-status statements for that particular claim below are historical.
+The finite computations referenced in this note are not archived here,
+and the arguments require independent verification; real Gram positivity
+does not automatically establish finite-field independence.
+
 ## Status at a glance
 
 - PROVED in general (this file): (1) the core dead-A lemma for pure

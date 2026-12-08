@@ -1,376 +1,171 @@
-# The Road to P ≠ NP
+# Hamiltonian-Path Blockers: Partition Rank, Circuit Bounds, and a Conditional Reduction
 
-**Subtitle**: Structural and Algebraic Approaches to Boolean Circuit Lower Bounds for Directed Hamiltonian Path
+This repository studies directed Hamiltonian paths, related blocker predicates,
+and coefficient-matrix rank. **Neither P ≠ NP nor NP ⊄ P/poly is proved.**
+The circuit lower-bound hypothesis below is open.
 
-An open mathematical research project investigating whether directed Hamiltonian Path requires superpolynomial-size unrestricted Boolean circuits.
+## Predicates and conditional reduction
 
----
-
-## Project Overview
-
-This repository preserves, formalizes, tests, and extends mathematical research toward a proof that:
-
-```
-C_Bool(H_v) ≥ 2^{Ω(v^ε)}
-```
-
-for constants c, ε > 0, where H_v is the Boolean function for directed Hamiltonian Path and C_Bool denotes the size of unrestricted Boolean circuits.
-
-### Why Directed Hamiltonian Path?
-
-1. **NP-Completeness**: HAMPATH is NP-complete
-2. **Superpolynomial Circuit Lower Bounds → P ≠ NP**: Any superpolynomial unrestricted circuit lower bound for an NP-complete problem implies P ≠ NP
-3. **Algebraic Structure**: The critical-edge function P_e and related functions have rich algebraic properties that may be exploitable
-4. **Reduction from P_e**: Lower bounds on the critical-edge function transfer to H_v
-
-### The Central Target
-
-The main open problem is to prove a circuit lower bound using **gate-sharing analysis**:
-- How much circuit area is consumed by handling the structural constraints of Hamiltonian paths?
-- Can algebraic rank be converted into circuit-size lower bounds?
-- Do multilinear polynomials encode gate-reuse constraints?
-
----
-
-## 🎯 START HERE: The Conditional Theorem
-
-**This is the central research document for the entire project.**
-
-👉 **[Read THE_CONDITIONAL_THEOREM.md](THE_CONDITIONAL_THEOREM.md)** ⬅️
-
-This document proves:
+Let H_v be the Hamiltonian-path predicate on directed graphs with vertex set
+R_v = {0, …, v−1}; let H_{R_v\U} evaluate the induced graph on R_v\U.
+For U ⊆ R_v and e = (0,1), define
 
 ```
-IF C_Bool(P_{U_v}) ≥ 2^{v^ε} infinitely often
-   for some ε > 0 and vertex sets U_v  [hypothesis (H)]
-THEN HAMPATH ∉ P/poly, NP ⊄ P/poly, and P ≠ NP
+P_U(x) = ¬H_{R_v\U}(x) ∧ ∧_{i∈U} H_{R_v\(U\{i})}(x)
+P_e(x) = H_v(x) ∧ ¬H_v(x with e deleted).
 ```
 
-**Status:**
-- ✅ The conditional theorem is fully proved
-- 🔓 Hypothesis (H) is the single missing link
-- ✅ Attempted routes for the separate edge-blocker predicate are documented with obstructions
-- ✅ 7 general obstructions rule out entire classes of approaches
+P_U tests whether deleting U destroys Hamiltonian-path existence and restoring
+any *one* vertex restores it. This is not necessarily minimality over all
+proper subsets: Hamiltonian-path existence is not monotone under adding
+vertices. P_e says that a path exists and every such path uses e; it is the
+indicator that {e} is a minimal edge hitting set of the input graph's paths.
+For example, with U = {0,1,2} and only arcs 3→i→4 for i ∈ U, P_U = 1,
+but the original graph has no Hamiltonian path either, so ∅ also blocks.
 
-**Key insight:** Proving the stated vertex-blocker lower bound would imply P ≠ NP; it is not known to be necessary.
-
----
-
-## What Has Been Established ✅
-
-| Result | Status | Reference |
-|--------|--------|-----------|
-| Single-partition residual-function bound | Proven | [Proof 1](proofs/01_single_partition_residual_bound.md) |
-| Exact multilinear degree identity | Proven | [Proof 2](proofs/02_multilinear_degree_identity.md) |
-| Exponential coefficient-matrix rank | Verified | [Proof 3](proofs/03_exponential_coefficient_rank.md) |
-| Representation-theoretic rank calculation | Established (known result) | [Proof 4](proofs/04_representation_theoretic_rank.md) |
-| Unate residual parity elimination | Proven | [Proof 5](proofs/05_unate_residual_results.md) |
-| Slice measure obstruction (counterexample) | Proven | [Proof 6](proofs/06_slice_measure_obstruction.md) |
-| Cumulative measure failure (counterexample) | Proven | [Proof 7](proofs/07_cumulative_measure_counterexample.md) |
-| Conditional lower-bound transfer | Proven | [Proof 8](proofs/08_conditional_lower_bound_transfer.md) |
-| **THE CONDITIONAL THEOREM** | ✅ **Fully Proved** | **[THE_CONDITIONAL_THEOREM.md](THE_CONDITIONAL_THEOREM.md)** |
-
----
-
-## What Has NOT Been Established ❌
-
-| Target | Status |
-|--------|--------|
-| Superpolynomial lower bound for P_e | Open (main target) |
-| Hypothesis (H): lower bound for vertex-blocker P_{U_v} | Open |
-| Superpolynomial lower bound for H_v | Open (main target) |
-| Gate-sharing theorem | Open (critical blocker) |
-| Circuit-chargeable residual measure | Open |
-| Proof of P ≠ NP | Open |
-
-**Research status:** The unrestricted Boolean-circuit lower-bound target remains open. The repository records established lemmas, conditional results, finite computations, counterexamples, and the specific unresolved steps toward the target.
-
----
-
-## Repository Structure
+For unrestricted Boolean circuits with constants and fan-out,
 
 ```
-road-to-p-not-equal-np/
-├── README.md                          # This file
-├── CONTRIBUTING.md                    # Contribution guidelines
-├── LICENSE                            # License (MIT or similar)
-├── CITATION.cff                       # Citation file
-│
-├── mathematics/
-│   ├── notation.md                    # Mathematical notation and conventions
-│   ├── definitions.md                 # Formal definitions
-│   ├── core_functions.md              # H_v, P_e, f_v
-│   ├── critical_edge_function.md      # Critical-edge function details
-│   ├── multilinear_polynomials.md     # Multilinear polynomial theory
-│   ├── coefficient_matrix_rank.md     # Rank construction
-│   ├── representation_theory.md       # Representation-theoretic results
-│   ├── residual_functions.md          # Residual diversity theory
-│   ├── gate_sharing.md                # Gate-sharing problem (open)
-│   └── open_problems.md               # Unresolved research questions
-│
-├── proofs/
-│   ├── 01_single_partition_residual_bound.md
-│   ├── 02_multilinear_degree_identity.md
-│   ├── 03_exponential_coefficient_rank.md
-│   ├── 04_representation_theoretic_rank.md
-│   ├── 05_unate_residual_results.md
-│   ├── 06_slice_measure_obstruction.md
-│   ├── 07_cumulative_measure_counterexample.md
-│   └── 08_conditional_lower_bound_transfer.md
-│
-├── counterexamples/
-│   ├── majority.md                    # Why majority doesn't satisfy lower bounds
-│   ├── parity.md                      # Why parity provides obstruction
-│   ├── and_composition.md             # Compositionality failures
-│   ├── cumulative_residual_counting.md
-│   └── unate_filter_controls.md
-│
-├── experiments/
-│   ├── README.md                      # Experiment guide
-│   ├── psi3/
-│   │   ├── verify_psi3.py            # Exact Ψ₃ enumeration
-│   │   ├── full_k_sweep.py           # Complete k-sweep verification
-│   │   └── expected_results.json      # Ground truth results for v=4
-│   ├── coefficient_rank/
-│   │   └── verify_rank.py            # Rank verification script
-│   └── test_data/
-│
-├── formalization/
-│   └── lean/                          # Lean 4 formal proofs (optional)
-│       ├── lakefile.lean
-│       └── Main.lean
-│
-├── research/
-│   ├── research_log.md                # Ongoing research notes
-│   ├── failed_approaches.md           # Lessons learned
-│   ├── current_frontier.md            # State of the art
-│   ├── next_steps.md                  # Recommended next steps
-│   └── theorem_status.md              # Detailed status table
-│
-├── paper/
-│   ├── main.tex                       # Main research paper
-│   ├── references.bib                 # Bibliography
-│   ├── abstract.md                    # Abstract
-│   └── build_instructions.md          # How to build the paper
-│
-└── docs/
-    ├── project_overview.md            # High-level overview
-    ├── mathematical_background.md     # Background reading
-    ├── research_methodology.md        # How this project is conducted
-    └── glossary.md                    # Terminology guide
+C(P_U) ≤ (|U|+1) C(H_v) + O(|U|+1)
+C(P_e) ≤ 2 C(H_v) + O(1).
 ```
 
----
+The first overhead is O(|U|) for nonempty U. Set
 
-## Quick Start
-
-### **0. THE CONDITIONAL THEOREM (CENTRAL DOCUMENT)**
-
-👉 **START WITH: [THE_CONDITIONAL_THEOREM.md](THE_CONDITIONAL_THEOREM.md)**
-
-This document:
-- Proves the conditional theorem: (H) ⟹ P ≠ NP ✅
-- Identifies the single missing hypothesis (H)
-- Documents attempted edge-blocker routes with obstructions
-- Catalog of why common approaches fail
-- Clear roadmap for future research
-
-**Read this first to understand the whole project.**
-
-### 1. Understand the Mathematics
-
-Then read the foundational material:
-- [Mathematical Notation](mathematics/notation.md)
-- [Formal Definitions](mathematics/definitions.md)
-- [Project Overview](docs/project_overview.md)
-
-### 2. Read the Individual Proofs
-
-Each proof document is self-contained:
-- [Proof 1: Single-Partition Residual Bound](proofs/01_single_partition_residual_bound.md)
-- [Proof 2: Multilinear Degree Identity](proofs/02_multilinear_degree_identity.md)
-- [Proof 3: Coefficient-Matrix Rank](proofs/03_exponential_coefficient_rank.md)
-
-### 3. Run the Experiments
-
-Reproduce the exact computations:
-```bash
-cd experiments/psi3
-python verify_psi3.py          # Verify exact Ψ₃ enumeration for v=4
-python full_k_sweep.py          # Complete k-sweep
+```
+(H): ∃ ε,k > 0, ∃ U_v ⊆ R_v with |U_v| ≤ v^k,
+     C(P_{U_v}) ≥ 2^{v^ε} for infinitely many v.
 ```
 
-### 4. Understand the Gap
+Then `(H) ⇒ C(H_v) ≥ 2^{Ω(v^ε)}` infinitely often, so
+`HAMPATH ∉ P/poly ⇒ NP ⊄ P/poly ⇒ P ≠ NP`. See
+[the conditional theorem](THE_CONDITIONAL_THEOREM.md) for the construction
+and proof. This conclusion is **conditional on the open hypothesis (H)**.
 
-Read:
-- [The Gate-Sharing Problem](mathematics/gate_sharing.md)
-- [Failed Approaches](research/failed_approaches.md)
-- [Current Frontier](research/current_frontier.md)
+The empty set is allowed: P_∅ = ¬H_v. Consequently (H) is equivalent to a
+stretched-exponential lower bound for H_v on infinitely many sizes, after
+possibly reducing ε. This is stronger than merely asserting an unspecified
+superpolynomial circuit lower bound. The condition |U_v| ≤ v^k is automatic
+for k = 1.
 
----
+## Rank framework
 
-## Research Status Summary
+Take A to be the 2(v−1) directed arcs incident to 0 and B the remaining
+(v−1)(v−2) arcs. Over GF(1000003), form the matrix
 
-### Established Results
-
-1. **Single-Partition Residual Bound** (Theorem 1)
-   - Any function computed by a size-s circuit has ≤ 2^{s+1} residual functions
-   - Proven for any circuit and partition
-   - Limitation: Weak bound for large circuits
-
-2. **Multilinear Degree Identity** (Theorem 2)
-   - HP_v has degree exactly v−1 in multilinear polynomial form
-   - [ML(H_v)]_{v−1} = HP_v
-   - [ML(f_v)]_{v−1} = HP_v (same polynomial for exact-path slice)
-   - Implication: Degree-v−1 analysis cannot distinguish H_v from f_v
-
-3. **Exponential Coefficient-Matrix Rank** (Theorem 3)
-   - M_{A_v,B_v}(HP_v) has rank ≥ 2^⌊(v−2)/2⌋
-   - Strong algebraic structure
-   - Limitation: Rank ≠ circuit size without additional machinery
-
-4. **Conditional Lower-Bound Transfer** (Theorem 8)
-   - IF C_Bool(P_e) ≥ 2^{cv^ε} THEN C_Bool(H_v) ≥ 2^{Ω(v^ε)}
-   - Premise not proved
-
-### Finite Enumerations
-
-**Ψ₃ Measure for v=4, N=12, e=(0,1)**:
-
-| k | H₄ | P_e | f₄ |
-|---|----|----|-----|
-| 0 | 1  | 1  | 1   |
-| 1 | 22 | 22 | 22  |
-| 2 | 220| 220| 169 |
-| 3 | 1298| 1291| 503|
-| ... | ... | ... | ...|
-
-These values are exact finite truth-table enumerations for the stated parameter setting.
-
----
-
-## Open Problems
-
-### 1. The Gate-Sharing Problem (Critical)
-
-Can algebraic properties of HP_v be converted into circuit-size lower bounds?
-
-The challenge:
-- A single gate can contribute to multiple residual functions
-- Multiple gates can jointly generate diversity through shared subcomputations
-- Naive residual counting ignores gate reuse
-
-**Needed**: A rigorous theorem quantifying how gate reuse limits the information available to any circuit.
-
-### 2. Circuit-Chargeable Residual Measure
-
-Can residual diversity be charged to circuits?
-
-Must satisfy:
-- Defined on any Boolean function
-- Gives lower bounds for simple functions (AND, OR, XOR, majority)
-- Satisfies useful composition inequalities
-- Cannot be artificially inflated by padding
-
-### 3. Transfer from P_e to H_v
-
-Improve or prove the conditional transfer theorem:
 ```
-C_Bool(P_e) ≥ 2^{cv^ε} ⟹ C_Bool(H_v) ≥ 2^{Ω(v^ε)}
+M[a,b] = c_{a∪b}(P_e),   a ⊆ A, b ⊆ B,
 ```
 
----
+where c_S is the multilinear Möbius coefficient. This is one **fixed
+partition**; its rank is not a minimum or maximum over partitions.
+The coefficient matrix and the truth-table matrix for the same partition
+have equal rank, since the Boolean-lattice zeta transforms on A and B are
+invertible. The path-collection identity is
 
-## Research and verification standards
-
-The repository maintains explicit theorem status, complete assumptions, formal proof references, finite-computation records, counterexamples, and reproducible test outputs. New results are checked against simple functions and existing definitions; conditional statements retain their hypotheses; computational evidence is reported separately from asymptotic theorems; and unresolved proof obligations remain visible in the research log.
-
----
-
-## How to Contribute
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
-
-Short version:
-1. Inspect existing mathematics before proposing new results
-2. Test new theorems against simple functions before acceptance
-3. Provide reproducible computational evidence for claims
-4. Label all results with current status (Established/Open/Failed)
-5. Preserve failed approaches in the research record
-
----
-
-## Suggested Reading Order
-
-1. [Glossary](docs/glossary.md)
-2. [Mathematical Background](docs/mathematical_background.md)
-3. [Project Overview](docs/project_overview.md)
-4. [Notation and Definitions](mathematics/notation.md)
-5. [Formal Definitions](mathematics/definitions.md)
-6. Each proof (01-08) in sequence
-7. [The Gate-Sharing Problem](mathematics/gate_sharing.md)
-8. [Failed Approaches](research/failed_approaches.md)
-9. [Next Steps](research/next_steps.md)
-
----
-
-## Reproducibility
-
-All experiments are deterministic and can be reproduced:
-
-```bash
-cd experiments/psi3
-python verify_psi3.py --v 4 --edge 0 1 --output results.json
+```
+c_S(H_v) = Σ_{nonempty collections C of Hamiltonian paths, ∪C=S} (−1)^{|C|+1}
+c_S(P_e) = c_S(H_v) if e ∈ S, and 0 otherwise.
 ```
 
-All papers compile with standard tools:
-```bash
-cd paper
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
+The second identity follows from `P_e = H_v − H_v|_{x_e=0}` on Boolean
+inputs. Thus only the 2^{2v−3} rows containing e can be nonzero. Two
+independent left-kernel vectors give, for v ≥ 4,
+
+```
+rank(M) ≤ 2^{2v−3} − 2.
 ```
 
----
+For these vectors, y₀ is 1 on rows containing e and no incoming arc (j,0)
+with j ≥ 2; y₁ is 1 on the remaining rows containing e. Other entries
+are zero. To see the kernel identities, the sum of rows in y₀ is the
+Möbius coefficient, in B, of P_e with all arcs (0,j) and (1,0) present
+and all other incoming arcs absent. Any path using e in that graph begins
+with 0→1, and replacing that prefix by 1→0 gives a path avoiding e.
+Likewise, with all A arcs present, a path `Q → 0 → 1 → S` can be
+reordered as `1 → S → 0 → Q`, omitting empty pieces. Thus both restricted
+functions vanish, proving y₀ and y₀+y₁ are in the left kernel.
 
-## Citation
+| v | A arcs | B arcs | Rank over GF(1000003) | Ceiling |
+|---|---:|---:|---:|---:|
+| 3 | 4 | 2 | 4 | 4 (column bound) |
+| 4 | 6 | 6 | 27 | 30 |
+| 5 | 8 | 12 | 126 | 126 |
+| 6 | 10 | 20 | 510 | 510 |
 
-If you use results from this repository, please cite:
+These are finite computations, not a proof of equality for all v ≥ 5.
+At v = 5,6 the left kernel on the rows containing e is exactly
+span{y₀,y₁}, by the rank and the ceiling. The full left kernel also
+contains the coordinate vectors of rows not containing e.
 
-```bibtex
-@software{road_to_p_ne_np,
-  author = {Your Name},
-  title = {The Road to P ≠ NP: Structural and Algebraic Approaches to Boolean Circuit Lower Bounds},
-  year = {2026},
-  url = {https://github.com/Slangy0-AFK/The-Road-to-P-NP}
-}
+The zeta-transform identity and the standard deterministic log-rank bound
+give `D(P_e) ≥ log₂ rank(M)` for this two-party partition. The table gives
+finite-size bounds only; an asymptotic Ω(v) communication lower bound
+would require an asymptotic rank lower bound that is not established here.
+Rank alone does not give a superpolynomial unrestricted Boolean-circuit
+lower bound: even `∧ᵢ(xᵢ ∨ yᵢ)` has linear-size circuits and an
+exponential truth-table rank across the x/y partition.
+
+## Structural work and open questions
+
+The [rank-work notes](rank_work/README.md) describe the position rule,
+Gram matrices, symmetry reductions, and Lemma M. The interior position-rule
+and separate Gram arguments are presented as proofs there; they depend on
+finite calculations whose original scripts are not in this repository.
+The later [joint pure-row note](rank_work/joint_pure_proof.md) presents a
+determinant proof for v ≥ 9, superseding the earlier open status in
+[the position-rule note](rank_work/k2v5_position_rule_proof.md). These
+structural arguments need independent verification. Gram positivity is a
+real-field statement and does not by itself prove independence over
+GF(1000003).
+
+Still open in the rank program are the general non-pure case of
+[Lemma M](rank_work/k2v5_nonpure.md), the remaining endpoint cases, and an
+asymptotic lower bound for this fixed P_e matrix. Such a bound would not
+automatically apply to P_U, a different function and matrix. A proposed
+transfer that turns a sufficiently strong rank lower bound into a
+superpolynomial lower bound for an NP function would also imply
+NP ⊄ P/poly; no such transfer is established here.
+
+For a fixed graph, minimal **edge** blockers are minimal transversals of
+the clutter of Hamiltonian-path edge sets. That observation does not
+identify P_U with a clutter blocker: deleting vertices changes the
+Hamiltonian-path problem to one on the remaining vertices.
+
+## Reproduce the finite ranks
+
+From the repository root, with a C11 compiler:
+
+```sh
+tmpdir=$(mktemp -d)
+cc -std=c11 -O2 -Wall -Wextra -Werror experiments/incident_rank.c -o "$tmpdir/incident_rank"
+"$tmpdir/incident_rank" 3
+"$tmpdir/incident_rank" 4
+"$tmpdir/incident_rank" 5
+"$tmpdir/incident_rank" 6
+rm "$tmpdir/incident_rank"
+rmdir "$tmpdir"
 ```
 
----
+The program constructs truth-table columns from all Hamiltonian paths,
+then performs exact Gaussian elimination modulo 1000003. For v ≤ 5 it
+visits B assignments in order, stopping if the proved ceiling is met;
+otherwise it exhausts them. For v = 6 it uses deterministic sampled
+columns and stops at the ceiling or after 50,000 samples. Attaining the
+ceiling certifies the exact rank; an unsaturated sample is only a lower
+bound. The output reports which case occurred.
 
-## License
+## Repository guide
 
-This repository is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+- [Conditional reduction and obstruction catalog](THE_CONDITIONAL_THEOREM.md)
+- [Rank research notes](rank_work/README.md)
+- [Definitions and notation](mathematics/definitions.md)
+- [Proof and counterexample drafts](proofs/)
+- [Experiments](experiments/)
+- [Lean formalization](formalization/lean/)
+- [Paper draft](paper/main.tex) — a historical draft, not a substitute for
+  the status and assumptions above
 
----
-
-## Status
-
-**Last Updated**: 2026-12-01
-
-**Next Research Target**: 
-
-Develop a rigorous gate-sharing theorem that converts structural complexity of the critical-edge function into unrestricted Boolean circuit-size lower bounds.
-
-This is the critical missing piece: algebraic structure alone is not sufficient. We need to prove that any circuit computing H_v must reflect (or be charged based on) this algebraic structure.
-
----
-
-## Questions?
-
-See [docs/glossary.md](docs/glossary.md) for terminology.
-
-See [docs/mathematical_background.md](docs/mathematical_background.md) for foundational concepts.
-
-See [research/research_log.md](research/research_log.md) for recent developments.
+Contributions should distinguish proofs, finite computations, and
+conjectures. See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the
+[MIT License](LICENSE).

@@ -42,7 +42,7 @@ This returns 1 iff a Hamiltonian path exists and every Hamiltonian path uses edg
 
 P_{e_v} is non-monotone. Its minimal true points are exactly the Hamiltonian paths containing e_v, of which there are (v−1)! (2 at v=3, 6 at v=4).
 
-**Exact circuit complexity**: 
+**Previously reported circuit-size bounds** (not independently verified here):
 - C ∈ [9,17] at v=3
 - C ∈ [12,78] at v=4
 
@@ -148,7 +148,11 @@ C_Bool(P_{U_v}) ≥ 2^{v^ε}  for infinitely many v.
 
 The size condition is automatically satisfied with k = 1 because U_v
 is a vertex set. The substantive, open condition is the circuit lower
-bound. The choice of U_v may be nonuniform.
+bound. The choice of U_v may be nonuniform. Since P_∅ = ¬H_v, (H) is
+equivalent to a stretched-exponential lower bound for H_v infinitely
+often, allowing the exponent ε to shrink: output negation changes circuit
+size by at most one. This does not make (H) equivalent to an arbitrary
+superpolynomial circuit lower bound.
 
 **Conditional conclusion:**
 
@@ -296,7 +300,9 @@ At degree d = v−1:
 ML(f_v) = HP_v(x)
 ```
 
-which has v! nonzero monomials and exponential coefficient-matrix rank ≥ 2^{⌊(v−2)/2⌋}.
+which has v! nonzero monomials. The proposed exponential
+coefficient-matrix rank bound is not established by the draft proof
+(Section 9).
 
 Across degrees d ≥ v, the product ∏_{e∈E\P}(1−x_e) introduces massive alternating-sign cancellations so that:
 
@@ -313,15 +319,16 @@ By contrast, the pure polynomial P_pure(x) = HP_v(x) evaluates to the number of 
 - Nonzero monomials by degree: {2: 6, 3: 20, 4: 15, 5: 6, 6: 1}
 - 42 of 48 monomials are degree ≥ v
 
-### Theorem (Gate-by-Gate Charging Must Track Multi-Degree / Wiring Structure)
+### Limitation of the degree-(v−1) slice
 
-Any Boolean circuit C computing f_v must synthesize the exact higher-degree cancellation terms [ML(f_v)]_d (d ≥ v) so that all outputs collapse back into {0,1} on the Boolean cube.
+The multilinear representation of f_v contains higher-degree terms that
+cancel on inputs of weight at least v. This is a property of the function's
+polynomial representation, not a claim that a Boolean circuit must explicitly
+construct those terms.
 
-**Consequence**: Any chargeable complexity measure Φ(C) must either:
-1. **(a)** Operate across the full multi-degree polynomial ML(f) (tracking how AND multiplication P·Q mod ⟨x_e²−x_e⟩ couples low-degree and high-degree components), OR
-2. **(b)** Inspect the internal DAG wiring of C (e.g. gate-elimination or communication bottlenecks across internal gates), which directly avoids the Algebrization barrier.
-
-**Critical conclusion:** A measure on the degree-(v−1) slice alone cannot charge circuit complexity (see Section 4).
+Section 4 rules out separating H_v from f_v by a measure depending only on
+the degree-(v−1) slice. It does not classify all possible circuit measures
+or show that inspecting wiring automatically avoids any barrier.
 
 ---
 
@@ -383,7 +390,8 @@ The graph-cover circuit-transfer gap is **fundamental**.
 
 ### Fundamental Barriers
 
-The following barriers apply to all circuit lower-bound research:
+The following established barriers constrain relevant proof methods under
+their respective assumptions:
 
 1. **Relativization** (Baker–Gill–Solovay 1975)
 2. **Natural Proofs** (Razborov–Rudich 1997)
@@ -450,13 +458,16 @@ rank_Q(M^{(m)}) = C(2m−2, m−1)
 
 **Important:** It does not imply a Boolean circuit lower bound.
 
-### HP_v Flattening Rank Bound (Candidate Contribution)
+### HP_v Flattening Rank Bound (Unverified Draft)
 
 ```
 rank_Q(M_{A_v,B_v}(HP_v)) ≥ 2^{⌊(v−2)/2⌋}
 ```
 
-via an explicit identity submatrix (verified for v=4,5,6; full rank at v=4 is 3, exceeding the bound 2).
+The [draft proof](proofs/03_exponential_coefficient_rank.md) does not give
+a valid explicit identity-submatrix construction. The general bound is
+therefore not established by that draft; the earlier small-instance claims
+do not replace a general proof.
 
 **Status:** Not found in the searched literature as a statement about HP_v/HC_v.
 
@@ -485,7 +496,7 @@ over every field.
 
 ## 10. Conclusion
 
-**The conditional theorem is proved and frozen:**
+**The conditional implication is proved:**
 
 ```
 (H) ⟹ C_Bool(H_v) ≥ 2^{Ω(N^{ε/2})} infinitely often

@@ -74,9 +74,9 @@ Then:
 C_Bool(H_v) ≥ [2^{cv^ε} − O(1)] / 2
 ```
 
-For large v:
+For sufficiently large v, the constant overhead is absorbed:
 ```
-C_Bool(H_v) ≥ 2^{cv^ε} / 2 = 2^{cv^ε − 1} = 2^{Ω(v^ε)}
+C_Bool(H_v) ≥ 2^{cv^ε} / 4 = 2^{Ω(v^ε)}
 ```
 
 ---
@@ -88,7 +88,7 @@ The number of edge variables is N = v(v−1) = Θ(v²).
 
 Therefore:
 ```
-v^ε = (N^{1/2})^ε = N^{ε/2}
+v^ε = Θ(N^{ε/2})
 ```
 
 This means:
@@ -102,7 +102,7 @@ where N is the total number of Boolean variables.
 
 ## Implication for P ≠ NP
 
-**Theorem (Cook-Levin)**: The directed Hamiltonian Path problem is NP-complete.
+**Known result**: The directed Hamiltonian Path problem is NP-complete.
 
 **Consequence**: If C_Bool(H_v) ≥ 2^{Ω(v^ε)} for some ε > 0, then:
 - No polynomial-time algorithm can compute H_v
@@ -145,7 +145,7 @@ The challenge:
 - A small circuit with significant gate reuse might still produce the required algebraic structure
 
 **Example of the Gap**:
-- We know rank(M_{A,B}(HP_v)) ≥ 2^m
+- The draft in Proof 3 proposes rank(M_{A,B}(HP_v)) ≥ 2^m, but does not establish it
 - But a circuit of size polynomial in v could still compute functions that, when restricted appropriately, produce residuals with exponential diversity
 - The gate-sharing theorem would need to show this is impossible
 

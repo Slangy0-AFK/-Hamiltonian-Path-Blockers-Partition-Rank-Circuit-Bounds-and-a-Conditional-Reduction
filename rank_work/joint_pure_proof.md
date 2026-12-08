@@ -1,5 +1,11 @@
 # Joint pure independence for k = 2v-5, all v >= 9 — PROVED
 
+**Field and verification note:** The argument below uses positivity of a
+real Gram matrix. Even if verified, it establishes independence over
+the rationals/reals, not automatically over GF(1000003). The finite
+computations it depends on are not archived in this repository and the
+argument requires independent verification.
+
 ## Theorem
 
 For all v >= 9, the pure-in rows and the pure-out rows at k = 2v-5,

@@ -3,23 +3,36 @@
 Working notes for the rank programme around `P_e = H_v AND NOT H_{v,¬e}`,
 `e = (0,1)`, directed incident-to-vertex-0 partition.
 Rank is the coefficient-flattening / subfunction-matrix rank over GF(1000003)
-unless stated GF(2). `|A| = 2(v-1)`, `|B| = (v-1)(v-2)`.
+unless another field is stated. `|A| = 2(v-1)`, `|B| = (v-1)(v-2)`.
+Real Gram positivity in the structural notes does not itself imply
+independence over this finite field. Some finite calculations in the notes
+refer to scratch files not archived here; their claimed proofs require
+independent verification.
 
 **Nothing here proves P = NP or P ≠ NP. Both are open.**
-Rank bounds below only bound multilinear formulas, not general Boolean circuits.
-The arithmetic-to-Boolean transfer (Theorem (T)) is open.
+Fixed-partition rank bounds the number of terms in a decomposition
+Σ_i f_i(A)g_i(B). It does not by itself bound general multilinear formulas
+or Boolean circuits; products can multiply rank. The arithmetic-to-Boolean
+transfer (Theorem (T)) is open.
 
 ## Core facts
 
-- `P_U(x) = NOT H_{R_v\U}(x) AND ∧_{i∈U} H_{R_v\(U\{i})}(x)` (minimal-blocker fix).
-- `C(P_U) ≤ (|U|+1)·C(H_v) + O(|U|)`, `C(P_e) ≤ 2·C(H_v) + O(1)`.
-- `(H) => C(H_v) ≥ 2^{Ω(v^eps)} => NP ⊄ P/poly => P ≠ NP` — forward direction only, proved.
-  `(H)` itself is open; `(H)` <=> standard HAMPATH lower bound is NOT proved.
+- `P_U(x) = NOT H_{R_v\U}(x) AND ∧_{i∈U} H_{R_v\(U\{i})}(x)` tests
+  restoration of each single vertex, not all proper subsets.
+- `C(P_U) ≤ (|U|+1)·C(H_v) + O(|U|+1)`, `C(P_e) ≤ 2·C(H_v) + O(1)`.
+- `(H) => C(H_v) ≥ 2^{Ω(v^eps)} infinitely often => NP ⊄ P/poly => P ≠ NP`.
+  `(H)` itself is open. Because `P_empty = NOT H_v`, it is equivalent
+  to a stretched-exponential H_v lower bound infinitely often, possibly
+  with a smaller exponent; not to an arbitrary superpolynomial bound.
 - Edge identity `H_v = H_{v,¬e} ∨ P_e` is exact but circular (`C(H_v) ≤ v²·C(H_v)`).
 - Vertex identity `H_v = H_{v-1} ∨ P_{0}` is FALSE (fails 7/64 edge-sets at v=3).
 - Exact `P_e` ranks: **4, 27, 126, 510 at v=3,4,5,6**.
+- [Reproduction and ceiling proof](../README.md#rank-framework): a new
+  exact elimination program reaches the ceiling at v=5,6 and exhausts
+  the columns at v=4.
 - Proved ceiling: `rk_part(P_e) ≤ 2^{2v-3} − 2` for `v ≥ 4`
-  (left-kernel vectors y0, y1; at v=5,6 the kernel is exactly span{y0, y1}).
+  (left-kernel vectors y0, y1; at v=5,6 the kernel restricted to e-rows
+  is exactly span{y0, y1}).
 - Path-collection formula (verified at v=5):
   `c_S(H_v) = Σ over collections C of Ham paths with union(C)=S of (-1)^{|C|+1}`;
   `c_S(P_e)` is that if `e ∈ S`, else 0.

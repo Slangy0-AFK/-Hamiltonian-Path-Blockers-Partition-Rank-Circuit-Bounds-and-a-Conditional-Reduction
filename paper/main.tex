@@ -20,8 +20,7 @@
 \theoremstyle{definition}
 \newtheorem*{problem}{Problem}
 
-\title{Unrestricted Boolean Circuit Lower Bounds for Directed Hamiltonian Path:\\
-Structural Analysis and Open Problems}
+\title{Hamiltonian-Path Blockers: Partition Rank, Circuit Bounds, and a Conditional Reduction}
 
 \author{Research Collaboration}
 \date{\today}
@@ -31,20 +30,28 @@ Structural Analysis and Open Problems}
 \maketitle
 
 \begin{abstract}
-This paper documents research toward proving superpolynomial lower bounds for unrestricted Boolean circuits computing the directed Hamiltonian Path function $H_v$ on complete directed graphs. We establish several structural results about residual functions and present a comprehensive analysis of why existing techniques fail. We identify the gate-sharing theorem as the critical open problem blocking progress, and document all failed approaches with counterexamples to prevent repeated dead-end research.
+This historical draft documents research toward superpolynomial lower bounds
+for Boolean circuits computing the directed Hamiltonian Path function $H_v$.
+It records conditional results, candidate structural arguments, and failed
+approaches. See the repository README and conditional theorem for the current
+rank status and the vertex-blocker hypothesis.
 
-\textbf{Status}: This is a living research document. Theorems labeled ``Established'' have formal proofs. Problems labeled ``Open'' remain unsolved. Counterexamples are preserved to guide future research.
+\textbf{Status}: This is a historical draft. Claims in it require independent
+verification; neither $P \ne NP$ nor $\mathrm{NP}\not\subseteq\mathrm{P/poly}$
+is proved here.
 \end{abstract}
 
 \section{Introduction}
 
 The question of whether $P \neq NP$ is one of the most important unsolved problems in computer science. Directed Hamiltonian Path (finding a path visiting each vertex exactly once in a directed graph) is NP-complete, making lower bounds on its circuit complexity highly relevant.
 
-We consider unrestricted Boolean circuits: circuits using AND, OR, and NOT gates with arbitrary fan-in and fan-out. The complexity measure is the minimum number of gates required.
+We consider unrestricted-depth Boolean circuits with fan-in at most two,
+arbitrary fan-out, and AND, OR, and NOT gates. The complexity measure is the
+minimum number of gates required.
 
 \subsection{Main Contributions}
 
-This paper establishes:
+This draft discusses:
 
 \begin{enumerate}
 \item \textbf{Proof 1} (Established): Single-partition residual bound: $D_f(X) \leq 2^{s+1}$
@@ -54,7 +61,7 @@ This paper establishes:
 \item \textbf{Proof 5} (Partial): Unate residual results
 \item \textbf{Proof 6} (Counterexample): Slice measure obstruction
 \item \textbf{Proof 7} (Counterexample): Cumulative measure counterexample
-\item \textbf{Proof 8} (Conditional): Conditional transfer theorem (requires gate-sharing theorem)
+\item \textbf{Proof 8} (Conditional): Transfer from a critical-edge circuit lower bound
 \end{enumerate}
 
 \section{Definitions and Notation}
@@ -62,7 +69,7 @@ This paper establishes:
 \subsection{Core Functions}
 
 \begin{definition}[Directed Hamiltonian Path Function]
-For a complete directed graph with $v$ vertices, let $H_v: \{0,1\}^{\binom{v}{2}} \to \{0,1\}$ return 1 iff the edge set contains a Hamiltonian path.
+For a directed graph on $v$ labelled vertices, let $H_v: \{0,1\}^{v(v-1)} \to \{0,1\}$ return 1 iff the edge set contains a Hamiltonian path.
 
 The function is a DNF with $v!$ disjuncts (one per permutation).
 \end{definition}
@@ -100,14 +107,18 @@ This counts how many distinct functions can be obtained by restricting the parti
 \subsection{Proof 1: Single-Partition Residual Bound}
 
 \begin{theorem}[Single-Partition Residual Bound]
-For any Boolean function $f$ and partition $X$ of $s$ variables:
+For a Boolean function $f$ computed by a fan-in-two circuit of $s$ gates,
+let $D_f(X)$ count the residual functions obtained by fixing $X$:
 $$D_f(X) \leq 2^{s+1}$$
 \end{theorem}
 
 \begin{proof}
-See formalization in proofs/01\_single\_partition\_residual\_bound.md.
+See proofs/01\_single\_partition\_residual\_bound.md; that note uses $X$
+for the variables left free rather than the variables fixed.
 
-The key insight is that there are $2^{|X|}$ possible restrictions, and each restriction can produce at most 2 distinct functions in certain canonical forms. Combined with standard residual bounds, this gives the stated result.
+The output-relevant circuit has at most $s+1$ distinct input-variable
+nodes. Each residual is determined by the values assigned to those
+relevant variables in $X$, giving the stated bound.
 \end{proof}
 
 \subsection{Proof 2: Multilinear Degree Identity}
@@ -128,19 +139,18 @@ Both $H_v$ and $f_v$ have identical multilinear expansions at degree $v-1$, equa
 \subsection{Proof 8: Conditional Lower-Bound Transfer}
 
 \begin{theorem}[Conditional Lower-Bound Transfer]
-If the gate-sharing theorem holds (see Section \ref{sec:gatesharingtheorem}), then:
-$$C_{\text{Bool}}(H_v) \geq 2^{\Omega(v)}$$
+If $C_{\text{Bool}}(P_e) \geq 2^{cv^\varepsilon}$ for some fixed
+$c,\varepsilon>0$ and all sufficiently large $v$, then:
+$$C_{\text{Bool}}(H_v) \geq 2^{\Omega(v^\varepsilon)}.$$
 \end{theorem}
 
 \begin{proof}
 See formalization in proofs/08\_conditional\_lower\_bound\_transfer.md.
 
-This is conditional on a theorem that does not yet exist. The logic is:
-\begin{enumerate}
-\item Coefficient rank bounds (Proof 3) establish algebraic structure
-\item Gate-sharing theorem would convert this structure to circuit size
-\item Standard composition inequalities would yield the lower bound
-\end{enumerate}
+Two copies of a circuit for $H_v$, with $e$ unrestricted in one copy and
+fixed to zero in the other, compute $P_e$ using a constant number of
+additional gates. The displayed lower bound follows. The assumed
+critical-edge lower bound is open.
 \end{proof}
 
 \section{Open Problems}
@@ -149,9 +159,8 @@ This is conditional on a theorem that does not yet exist. The logic is:
 \label{sec:proof3}
 
 \begin{problem}
-Verify that the directed-Hamiltonian-Path coefficient-matrix construction in Proof 3 is novel and not covered by Curticapean–Lindzey–Nederlof (2018).
-
-If verified, this establishes:
+Complete and verify the directed-Hamiltonian-Path coefficient-matrix
+construction in Proof 3. Its claimed bound is:
 $$\text{rank}_{\mathbb{Q}}(M_f) \geq 2^{\lfloor (v-2)/2 \rfloor}$$
 \end{problem}
 
