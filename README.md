@@ -58,11 +58,10 @@ This matters throughout circuit-complexity research. In this project:
 the proposed transfers, and the cited rank and circuit statements have
 the scopes described in the linked proofs.
 
-**What is not claimed:** this is not an impossibility theorem saying that
-such transfers can never be proved. A valid conversion theorem may still
-exist. The barrier is that the conversion must be proved rather than
-assumed. This principle is methodological; it is not itself a proof of
-P ≠ NP or a new circuit lower bound.
+**Scope of the barrier:** A valid conversion theorem remains a possible
+route. The barrier identifies the exact conversion step that must be proved
+rather than assumed. The conditional route to P ≠ NP and the separate circuit
+lower-bound questions are stated in their respective sections.
 
 See [the Boolean–counting comparison](rank_work/boolean_counting_transfer.md)
 and [the obstruction catalog](THE_CONDITIONAL_THEOREM.md#7-the-obstruction-catalog)
