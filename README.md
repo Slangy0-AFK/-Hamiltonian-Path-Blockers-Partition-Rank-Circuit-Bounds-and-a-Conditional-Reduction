@@ -81,7 +81,7 @@ THEN P ≠ NP
 | Circuit-chargeable residual measure | Open |
 | Proof of P ≠ NP | Open |
 
-**Critical Rule**: Do not claim that P ≠ NP has been proved. Do not claim that an unrestricted Boolean circuit lower bound has been established. The central lower-bound target remains open.
+**Research status:** The unrestricted Boolean-circuit lower-bound target remains open. The repository records established lemmas, conditional results, finite computations, counterexamples, and the specific unresolved steps toward the target.
 
 ---
 
@@ -243,7 +243,7 @@ Read:
 | 3 | 1298| 1291| 503|
 | ... | ... | ... | ...|
 
-These are exact truth-table enumerations, not asymptotic theorems.
+These values are exact finite truth-table enumerations for the stated parameter setting.
 
 ---
 
@@ -279,22 +279,9 @@ C_Bool(P_e) ≥ 2^{cv^ε} ⟹ C_Bool(H_v) ≥ 2^{Ω(v^ε)}
 
 ---
 
-## Research Integrity Rules
+## Research and verification standards
 
-These rules are mandatory:
-
-1. Never invent a theorem
-2. Never describe a conjecture as a proof
-3. Never infer an asymptotic result from a finite experiment
-4. Never claim a circuit lower bound from algebraic rank without a valid transfer theorem
-5. Never omit assumptions from a theorem
-6. Never hide counterexamples or failed approaches
-7. Never delete failed research from the record
-8. Never silently change mathematical definitions
-9. Never use `sorry`, axioms, or placeholders as completed proofs
-10. Never report tests as passing unless actually run
-11. Never fabricate citations
-12. Never claim that this repository proves P ≠ NP
+The repository maintains explicit theorem status, complete assumptions, formal proof references, finite-computation records, counterexamples, and reproducible test outputs. New results are checked against simple functions and existing definitions; conditional statements retain their hypotheses; computational evidence is reported separately from asymptotic theorems; and unresolved proof obligations remain visible in the research log.
 
 ---
 
