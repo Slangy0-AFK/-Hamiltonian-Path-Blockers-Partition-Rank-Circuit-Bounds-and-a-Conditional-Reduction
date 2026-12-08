@@ -244,3 +244,13 @@ bound. The output reports which case occurred.
 Contributions should distinguish proofs, finite computations, and
 conjectures. See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the
 [MIT License](LICENSE).
+
+## Integration with the AI Reliability & Operations Framework
+
+**System role:** Mathematical analysis reference.
+
+Provides documented graph, blocker, rank, and circuit-complexity definitions for mathematical analysis workflows coordinated by the framework.
+
+**Connection contract:** A versioned research-data adapter exposes definitions and proof-status metadata for retrieval and analysis. Research claims retain their documented theorem and hypothesis status.
+
+The central integration guide and module inventory are maintained in the [AI Reliability & Operations Framework](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
