@@ -178,7 +178,7 @@ exponential truth-table rank across the x/y partition.
 
 ## Boolean–counting comparison
 
-The [Boolean–counting comparison note](rank_work/boolean_counting_transfer.md) proves that the counting polynomial has coefficient-matrix rank at most v(v−1) under the incident-to-0 partition, over every field. It also records the Fermat identity H_v = HP_v^(p−1) on Boolean inputs and its O(log p)-gate repeated-squaring overhead. This is a Boolean-domain circuit transfer, not an identity with the multilinear representative. The rank of ML(H_v) remains a separate question, and a circuit lower bound requires an explicit transfer argument.
+The [Boolean–counting comparison note](rank_work/boolean_counting_transfer.md) proves that the counting polynomial has coefficient-matrix rank at most v(v−1) under the incident-to-0 partition, over every field. It also records the Fermat identity H_v = HP_v^(p−1) on Boolean inputs and its O(log p)-gate repeated-squaring overhead. This is a Boolean-domain circuit transfer. The multilinear representative has a separate rank question, and a circuit lower bound requires an explicit transfer argument.
 
 ## Structural work and open questions
 
