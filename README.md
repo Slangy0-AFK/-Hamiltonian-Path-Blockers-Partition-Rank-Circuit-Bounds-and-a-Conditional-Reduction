@@ -251,3 +251,5 @@ Provides documented graph, blocker, rank, and circuit-complexity definitions for
 **Connection contract:** A versioned research-data adapter exposes definitions and proof-status metadata for retrieval and analysis. Research claims retain their documented theorem and hypothesis status.
 
 The central integration guide and module inventory are maintained in the [AI Reliability & Operations Framework](https://github.com/Slangy0-AFK/AI-Reliability-Operations-Framework). Each repository retains its own source, version history, and release process.
+
+**Runtime handoff:** The coordinator consumes versioned mathematical definitions and proof-status metadata through a research-data adapter. The adapter preserves the distinction between proved results and open hypotheses.
