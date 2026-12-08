@@ -97,6 +97,18 @@ counterexample kills the tested greedy; backtracking and Held–Karp both grow
 exponentially as measured. P = NP is still open. The Lemma M / rank work
 above is the P ≠ NP direction and is stopped unless directed otherwise.
 
+
+## Boolean–counting comparison
+
+See [boolean_counting_transfer.md](boolean_counting_transfer.md) for the full statements and proofs. Under the incident-to-0 partition, the counting polynomial has at most v(v−1) potentially nonzero rows, so its coefficient-matrix rank is at most v(v−1) over every field. For a prime p>v!, Fermat's theorem gives H_v=HP_v^(p−1) on Boolean inputs; repeated squaring adds only O(log p) gates to an arithmetic circuit for HP_v.
+
+Keep the objects separate:
+
+- The rank ceiling 2^(2v−3)−2 is for the multilinear representative of P_e, not for H_v.
+- The polynomial-rank upper bound is for HP_v under the incident-to-0 partition.
+- The rank of ML(H_v) is not determined by these two results.
+- The powered circuit need not be multilinear. A general theorem transferring its size to the coefficient rank of the unique multilinear representative remains open.
+
 ## What is still open
 
 Lemma M in general, (A), (B), transfer (b) / Theorem (T), (H), and P vs NP.
