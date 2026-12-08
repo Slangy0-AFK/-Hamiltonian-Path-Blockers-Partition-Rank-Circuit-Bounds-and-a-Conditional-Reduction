@@ -41,17 +41,18 @@ The main open problem is to prove a circuit lower bound using **gate-sharing ana
 This document proves:
 
 ```
-IF C_Bool(P_e) ≥ 2^{cv^ε}  [hypothesis (H)]
-THEN P ≠ NP
+IF C_Bool(P_{U_v}) ≥ 2^{v^ε} infinitely often
+   for some ε > 0 and vertex sets U_v  [hypothesis (H)]
+THEN HAMPATH ∉ P/poly, NP ⊄ P/poly, and P ≠ NP
 ```
 
 **Status:**
 - ✅ The conditional theorem is fully proved
 - 🔓 Hypothesis (H) is the single missing link
-- ✅ 11 attempted routes to (H) are documented with precise obstructions
+- ✅ Attempted routes for the separate edge-blocker predicate are documented with obstructions
 - ✅ 7 general obstructions rule out entire classes of approaches
 
-**Key insight:** Proving P ≠ NP reduces to solving ONE specific mathematical problem.
+**Key insight:** Proving the stated vertex-blocker lower bound would imply P ≠ NP; it is not known to be necessary.
 
 ---
 
@@ -76,6 +77,7 @@ THEN P ≠ NP
 | Target | Status |
 |--------|--------|
 | Superpolynomial lower bound for P_e | Open (main target) |
+| Hypothesis (H): lower bound for vertex-blocker P_{U_v} | Open |
 | Superpolynomial lower bound for H_v | Open (main target) |
 | Gate-sharing theorem | Open (critical blocker) |
 | Circuit-chargeable residual measure | Open |
@@ -169,7 +171,7 @@ road-to-p-not-equal-np/
 This document:
 - Proves the conditional theorem: (H) ⟹ P ≠ NP ✅
 - Identifies the single missing hypothesis (H)
-- Documents 11 attempted routes with precise obstructions
+- Documents attempted edge-blocker routes with obstructions
 - Catalog of why common approaches fail
 - Clear roadmap for future research
 
