@@ -1,4 +1,4 @@
-# The Conditional Theorem: (H) Implies P ≠ NP, and the Obstruction Catalog
+# The Conditional Theorem: (H) Implies P ≠ NP, and General Representation Barriers
 
 **Status**: This is the **central research document** for this project.
 
@@ -332,7 +332,56 @@ or show that inspecting wiring automatically avoids any barrier.
 
 ---
 
-## 7. The Obstruction Catalog
+## 7. General Barrier: Representation Transfer
+
+### Barrier principle
+
+A lower bound proved for one computational representation does not
+automatically transfer to another representation. A transfer requires an
+explicit theorem relating the representations and accounting for the
+conversion cost.
+
+This is a general methodological barrier in complexity arguments. It is
+not an unconditional impossibility theorem: it does not say that a
+representation transfer can never be proved. It says that the transfer
+cannot be inferred from a bound in the source representation alone.
+
+### Concrete instances in this project
+
+1. **Counting polynomial versus Boolean function.** The bound
+   \(\operatorname{rank}(M_{A,B}(HP_v))\le v(v-1)\) concerns the
+   path-counting polynomial and one fixed partition. It does not establish
+   the rank of \(\mathrm{ML}(H_v)\), the unique multilinear
+   representative of the Boolean existence function.
+2. **Boolean-domain agreement versus polynomial identity.** The Fermat
+   construction produces a circuit polynomial that agrees with \(H_v\)
+   on Boolean inputs. It need not equal \(\mathrm{ML}(H_v)\).
+3. **Communication rank versus unrestricted circuits.** Matrix rank
+   supplies a communication lower bound for the selected partition.
+   Without a separate conversion theorem, it does not supply a strong
+   unrestricted Boolean-circuit lower bound.
+4. **Arithmetic versus Boolean circuits.** An arithmetic-circuit lower
+   bound is not automatically a lower bound for unrestricted Boolean
+   circuits. The required simulation or reduction must be proved with
+   its size overhead.
+
+The detailed counting-polynomial rank and Fermat conversion are proved
+in [the Boolean–counting comparison note](rank_work/boolean_counting_transfer.md).
+The critical-edge rank ceiling and its limits are stated in the front-page
+[rank framework](README.md#rank-framework).
+
+### Scope
+
+The barrier principle identifies missing proof steps; it does not prove
+that every possible transfer is impossible. A future theorem that
+establishes a suitable representation conversion would cross the barrier.
+Until then, conclusions must remain within the representation and model
+actually covered by each result. This principle is not itself a circuit
+lower bound and does not prove \(P\ne NP\).
+
+---
+
+## 8. The Obstruction Catalog
 
 This section documents **why common approaches fail**, primarily for the
 separate edge predicate P_e. These observations do not automatically
@@ -427,7 +476,7 @@ not, by itself, an unconditional requirement on every possible proof of (H).
 
 ---
 
-## 8. The Open Lower-Bound Problem
+## 9. The Open Lower-Bound Problem
 
 The precise open problem is to establish (H) for some family of vertex
 sets U_v. One possible approach is a circuit-chargeable measure Φ with
@@ -444,7 +493,7 @@ all possible circuit lower-bound methods.
 
 ---
 
-## 9. Status of Known Results
+## 10. Status of Known Results
 
 ### Rank Formula (KNOWN, not novel)
 
@@ -494,7 +543,7 @@ over every field.
 
 ---
 
-## 10. Conclusion
+## 11. Conclusion
 
 **The conditional implication is proved:**
 
