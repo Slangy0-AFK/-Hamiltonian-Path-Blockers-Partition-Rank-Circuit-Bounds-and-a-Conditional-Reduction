@@ -106,6 +106,11 @@ Rank alone does not give a superpolynomial unrestricted Boolean-circuit
 lower bound: even `∧ᵢ(xᵢ ∨ yᵢ)` has linear-size circuits and an
 exponential truth-table rank across the x/y partition.
 
+
+## Boolean–counting comparison
+
+The [Boolean–counting comparison note](rank_work/boolean_counting_transfer.md) proves that the counting polynomial has coefficient-matrix rank at most v(v−1) under the incident-to-0 partition, over every field. It also records the Fermat identity H_v = HP_v^(p−1) on Boolean inputs and its O(log p)-gate repeated-squaring overhead. This is a Boolean-domain circuit transfer, not an identity with the multilinear representative. The result does not establish the rank of ML(H_v), nor does it turn coefficient rank alone into an unrestricted circuit lower bound.
+
 ## Structural work and open questions
 
 The [rank-work notes](rank_work/README.md) describe the position rule,
