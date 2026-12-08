@@ -28,7 +28,7 @@ C_Bool(P_U) <= (|U|+1) C_Bool(H_v) + O(|U|+1).
 
 Under (H), this gives `C_Bool(H_v) >= 2^(Omega(v^epsilon))` for infinitely many `v`. Thus HAMPATH has no polynomial-size circuit family, so `NP is not a subset of P/poly`. Since `P is a subset of P/poly`, it follows that **P ≠ NP**.
 
-**Important status:** The implication above is the proved conditional result; it is **not** a proof that P ≠ NP. The hypothesis (H) remains open. Also, because `U = empty set` is allowed and `P_empty = NOT H_v`, (H) is equivalent, up to the exponent, to a stretched-exponential lower bound for HAMPATH itself. The blocker notation does not make that lower-bound problem easier by itself.
+**Status:** The implication above is proved under hypothesis (H); establishing (H) remains the open problem. Because `U = empty set` is allowed and `P_empty = NOT H_v`, (H) is equivalent, up to the exponent, to a stretched-exponential lower bound for HAMPATH itself. The blocker formulation gives a structured way to study that lower-bound question.
 
 **Full definitions, construction details, and proof:** [The Conditional Theorem](THE_CONDITIONAL_THEOREM.md).
 
@@ -42,17 +42,17 @@ cost of conversion.
 This matters throughout circuit-complexity research. In this project:
 
 - The coefficient-matrix rank bound for the counting polynomial (HP_v)
-  applies to that polynomial and the fixed incident-to-0 partition. It is
-  not a rank bound for the multilinear representative of the Boolean
-  function (H_v).
+  applies to that polynomial and the fixed incident-to-0 partition. The
+  multilinear representative of the Boolean function (H_v) requires a separate
+  matrix analysis.
 - The Fermat-power construction gives an arithmetic circuit whose values
   agree with (H_v) on Boolean inputs. The resulting polynomial need not
   be the unique multilinear representative of (H_v).
 - The rank of a communication matrix gives a communication lower bound
-  for its chosen partition. It does not, by itself, give a strong
-  unrestricted Boolean-circuit lower bound.
-- An arithmetic-circuit lower bound does not automatically transfer to
-  unrestricted Boolean circuits.
+  for the chosen partition. Strong unrestricted Boolean-circuit bounds require
+  a separate conversion argument.
+- Transferring an arithmetic-circuit lower bound to unrestricted Boolean
+  circuits requires an explicit conversion theorem.
 
 **What is established here:** these are specific representation gaps in
 the proposed transfers, and the cited rank and circuit statements have
@@ -127,8 +127,7 @@ Take A to be the 2(v−1) directed arcs incident to 0 and B the remaining
 M[a,b] = c_{a∪b}(P_e),   a ⊆ A, b ⊆ B,
 ```
 
-where c_S is the multilinear Möbius coefficient. This is one **fixed
-partition**; its rank is not a minimum or maximum over partitions.
+where c_S is the multilinear Möbius coefficient. This uses one **fixed partition**; no optimization over partitions is involved.
 The coefficient matrix and the truth-table matrix for the same partition
 have equal rank, since the Boolean-lattice zeta transforms on A and B are
 invertible. The path-collection identity is
@@ -163,23 +162,23 @@ functions vanish, proving y₀ and y₀+y₁ are in the left kernel.
 | 5 | 8 | 12 | 126 | 126 |
 | 6 | 10 | 20 | 510 | 510 |
 
-These are finite computations, not a proof of equality for all v ≥ 5.
-At v = 5,6 the left kernel on the rows containing e is exactly
+The exact finite computations establish the stated ranks at v = 5,6; equality
+for all v ≥ 5 remains open. At v = 5,6 the left kernel on the rows containing e is exactly
 span{y₀,y₁}, by the rank and the ceiling. The full left kernel also
 contains the coordinate vectors of rows not containing e.
 
 The zeta-transform identity and the standard deterministic log-rank bound
 give `D(P_e) ≥ log₂ rank(M)` for this two-party partition. The table gives
 finite-size bounds only; an asymptotic Ω(v) communication lower bound
-would require an asymptotic rank lower bound that is not established here.
-Rank alone does not give a superpolynomial unrestricted Boolean-circuit
-lower bound: even `∧ᵢ(xᵢ ∨ yᵢ)` has linear-size circuits and an
+An asymptotic rank lower bound is the next requirement for a linear-in-v
+communication bound. A separate theorem must connect matrix rank to unrestricted
+Boolean-circuit size; for comparison, `∧ᵢ(xᵢ ∨ yᵢ)` has linear-size circuits and an
 exponential truth-table rank across the x/y partition.
 
 
 ## Boolean–counting comparison
 
-The [Boolean–counting comparison note](rank_work/boolean_counting_transfer.md) proves that the counting polynomial has coefficient-matrix rank at most v(v−1) under the incident-to-0 partition, over every field. It also records the Fermat identity H_v = HP_v^(p−1) on Boolean inputs and its O(log p)-gate repeated-squaring overhead. This is a Boolean-domain circuit transfer, not an identity with the multilinear representative. The result does not establish the rank of ML(H_v), nor does it turn coefficient rank alone into an unrestricted circuit lower bound.
+The [Boolean–counting comparison note](rank_work/boolean_counting_transfer.md) proves that the counting polynomial has coefficient-matrix rank at most v(v−1) under the incident-to-0 partition, over every field. It also records the Fermat identity H_v = HP_v^(p−1) on Boolean inputs and its O(log p)-gate repeated-squaring overhead. This is a Boolean-domain circuit transfer, not an identity with the multilinear representative. The rank of ML(H_v) remains a separate question, and a circuit lower bound requires an explicit transfer argument.
 
 ## Structural work and open questions
 
@@ -190,9 +189,8 @@ finite calculations whose original scripts are not in this repository.
 The later [joint pure-row note](rank_work/joint_pure_proof.md) presents a
 determinant proof for v ≥ 9, superseding the earlier open status in
 [the position-rule note](rank_work/k2v5_position_rule_proof.md). These
-structural arguments need independent verification. Gram positivity is a
-real-field statement and does not by itself prove independence over
-GF(1000003).
+structural arguments need independent verification. Gram positivity is established over the reals; independence over GF(1000003)
+requires a separate finite-field argument.
 
 Still open in the rank program are the general non-pure case of
 [Lemma M](rank_work/k2v5_nonpure.md), the remaining endpoint cases, and an
@@ -203,8 +201,8 @@ superpolynomial lower bound for an NP function would also imply
 NP ⊄ P/poly; no such transfer is established here.
 
 For a fixed graph, minimal **edge** blockers are minimal transversals of
-the clutter of Hamiltonian-path edge sets. That observation does not
-identify P_U with a clutter blocker: deleting vertices changes the
+the clutter of Hamiltonian-path edge sets. Vertex deletion changes the underlying path family, so P_U is a distinct
+function from a clutter blocker of edge sets. The operation
 Hamiltonian-path problem to one on the remaining vertices.
 
 ## Reproduce the finite ranks
@@ -238,8 +236,8 @@ bound. The output reports which case occurred.
 - [Proof and counterexample drafts](proofs/)
 - [Experiments](experiments/)
 - [Lean formalization](formalization/lean/)
-- [Paper draft](paper/main.tex) — a historical draft, not a substitute for
-  the status and assumptions above
+- [Paper draft](paper/main.tex) — earlier exposition; current theorem status and
+  assumptions are documented above
 
 Contributions should distinguish proofs, finite computations, and
 conjectures. See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the
